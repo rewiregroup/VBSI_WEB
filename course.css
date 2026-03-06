@@ -180,6 +180,14 @@
   margin-right: 5px;
 }
 
+
+
+
+
+
+
+
+
 .category {
   background: linear-gradient(to right, #1d39f2 0, #cf1512 100%);
   -webkit-background-clip: text;
@@ -320,6 +328,48 @@
   font-size: 14px;
   color: #999;
 }
+
+
+
+
+
+
+.problem{}
+.problem > h3,.solution > h3  {
+        font-size: 32px;
+    font-weight: 500;
+    padding-top: 0;
+}
+.problem ul{    padding: 0 25px 25px 25px;}
+.problem ul li{}
+.problem ul li i{}
+.problem ul li h5{    font-size: 15px;
+    font-weight: normal;}
+.problem ul li strong{}
+.problem ul li p{    padding: 16px 0 0 37px;}
+
+.accord{    border: 1px solid #8c8c8c33;
+    border-radius: 7px;
+    padding: 20px 25px;}
+    .accord > div {    display: flex;
+    justify-content: space-between;
+    align-items: center;}
+    .accord > div i::before{font-size: 21px;}
+.accord > div > div{   align-items: center; display: flex;
+    gap: 16px;}
+
+
+.core_issue{padding: 0 25px 25px 25px;}
+.core_issue > div{    border: 1px solid #eb800085;
+    border-radius: 7px;
+    padding: 20px 25px;}
+.core_issue  h3{     font-size: 25px;
+    padding: 0;
+    font-weight: normal;}
+.core_issue > h3 i{}
+.core_issue > h3 span{}
+.core_issue p{    padding: 0 25px 25px 25px;}
+
 
 .session-start {
   width: 180px;
