@@ -1,19 +1,22 @@
 .content.box {
-  margin-top: 58px;
+  margin-top: 77px;
 }
+
+.header_title{}
+.header_title h3{    padding: 0;
+    color: #fff;}
 
 .cover {
   display: flex;
-  column-gap: 30px;
-  padding: 25px;
+    column-gap: 34px;
+    padding: 25px 0;color: #fff;
 }
 
 .navigation {
-  height: 54px;
+     margin-top: 34px;position: relative
 }
 
 .course-nav {
-  border-top: 1px solid #8c8c8c33;
   display: flex;
   align-items: center;
 }
@@ -25,19 +28,19 @@
 .course-nav > ul li {
 }
 .course-nav > ul li a {
-  text-wrap: nowrap;
-  padding: 16px 12px;
-  display: block;
-  font-weight: 500;
-  color: #999;
+        padding: 10px 12px;
+    display: block;
+    color: #fff;    font-size: 14px;
+    border-radius: 43px;
+    border: 1px solid transparent;
 }
 .course-nav > ul li a:hover {
-  color: #000;
+  background: #ffffff1a;
+  border: 1px solid #ffffff12;
 }
 .course-nav > ul li.act a {
-  color: #1d39f2;
-  border-bottom: 2px solid #1d39f2;
-  font-weight: bold;
+  background: #ffffff1a;
+  border: 1px solid #ffffff12;
 }
 
 .nav-dd {
@@ -91,9 +94,9 @@
 }
 
 .preview {
-  position: relative;
-  width: 40%;
-  flex-shrink: 0;
+      position: relative;
+    width: 34%;
+    flex-shrink: 0;
 }
 .preview img,.preview iframe {
   position: absolute;
@@ -127,7 +130,7 @@
 }
 .info h1 {
   margin-top: 10px;
-  font-size: 40px;
+  font-size: 43px;
   font-weight: 500;
 }
 
@@ -146,17 +149,19 @@
 }
 
 .enroll {
-  height: 52px;
-  margin-top: 12px;
-  display: flex;
-  gap: 10px;
+     margin-top: 7px;
+    display: flex;
+    gap: 10px;
 }
 
-.hero{    gap: 25px;
-    display: grid;}
-.hero > span{font-size: 34px;}
-.hero > p{    font-size: 16px;}
-.hero > label{}
+.hero{      gap: 43px;
+    display: grid;
+    margin-top: 34px;}
+    .hero > div{    display: grid;
+    gap: 16px;}
+.hero div > span{font-size: 25px;}
+.hero div > p{   line-height: 25px; font-size: 16px;}
+.hero > label{    font-size: 12px;}
 .hero > label span{    font-weight: 500;
     color: #e9690a;}
 
@@ -167,7 +172,7 @@
 
 .author {
   padding: 2px 16px 2px 2px;
-  color: #000;
+  color: #fff;
   font-size: 14px;
   font-weight: 500;
   display: inline-block;
@@ -189,15 +194,16 @@
 
 
 .category {
-  background: linear-gradient(to right, #1d39f2 0, #cf1512 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  font-weight: 500;
-  padding: 4px 10px;
+     background: linear-gradient(to right, #bb3bff 0, #1970ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 500;
+    padding: 4px 10px;
 }
 
 
 .meta li {
+      flex-shrink: 0;
   cursor: pointer;
   align-items: center;
   display: flex;
@@ -208,7 +214,7 @@
   border-radius: 7px;
 }
 .meta li:hover {
-  background: #f9f9f9;
+  /* background: #f9f9f9; */
   border-color: #bbb;
 }
 
@@ -270,8 +276,7 @@
 }
 
 .enrollButton {
-  width: 170px;
-  border-radius: 7px;
+    flex: 1;  border-radius: 7px;
   padding: 8px 16px;
 }
 .enrollButton span {
@@ -303,7 +308,7 @@
 } */
 
 .page {
-  margin-top: 8px;
+  margin-top: 52px;
   display: flex;
   justify-content: space-between;
   gap: 24px;
