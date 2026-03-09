@@ -12,181 +12,28 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-.i_star-half:before {
-  content: "\e904";
-}
 .i_star-filled:before {
   content: "\e900";
 }
 .i_star:before {
   content: "\e901";
 }
-.i_canned-course:before {
-  content: "\e902";
-}
-.i_student:before {
-  content: "\e941";
-}
-.i_play:before {
-  content: "\e905";
-}
+
 .i_arrow-right:before {
   content: "\e903";
-}
-
-.i_session:before {
-  content: "\e90e";
-}
-.i_feature:before {
-  content: "\e90d";
-}
-.i_desp:before {
-  content: "\e90c";
-}
-.i_learning:before {
-  content: "\e90b";
-}
-.i_requirement:before {
-  content: "\e908";
-}
-.i_faq:before {
-  content: "\e93b";
-}
-.i_cash:before {
-  content: "\e909";
-}
-.i_instructor:before {
-  content: "\e906";
-}
-.i_feedback:before {
-  content: "\e907";
-}
-.i_arrow_up:before {
-  content: "\e923";
 }
 .i_arrow:before {
   content: "\e924";
 }
-.i_topic:before {
-  content: "\e916";
-}
-.i_chapter:before {
-  content: "\e929";
-}
-.i_location:before {
-  content: "\e90a";
-}
-.i_org:before {
-  content: "\e92e";
-}
-.i_flag:before {
-  content: "\e931";
-}
-.i_clock:before {
-  content: "\e90f";
-}
-.i_duration:before {
-  content: "\e910";
-}
-.i_lang:before {
-  content: "\e911";
+
+.i_student:before {
+  content: "\e941";
 }
 
-.i_x:before {
-  content: "\e934";
-}
-.i_ln:before {
-  content: "\e927";
-}
-.i_wh:before {
-  content: "\e93e";
-}
-.i_fb:before {
-  content: "\e93c";
-}
-.i_pin:before {
-  content: "\e93d";
-}
-.i_nav:before {
-  content: "\e912";
-}
-.i_access:before {
-  content: "\e91f";
-}
-.i_question:before {
-  content: "\e920";
-}
-.i_download:before {
-  content: "\e921";
-}
-.i_video-file:before {
-  content: "\e925";
-}
-.i_video-live:before {
-  content: "\e926";
-}
-.i_check:before {
-  content: "\e922";
-}
-.i_credit-card:before {
-  content: "\e913";
-}
-.i_help-filled:before {
-  content: "\e914";
-}
-.i_cash-check:before {
-  content: "\e915";
-}
-.i_background:before {
-  content: "\e917";
-}
-.i_kyc:before {
-  content: "\e918";
-}
-.i_upi:before {
-  content: "\e919";
-}
-.i_verified:before {
-  content: "\e91c";
-}
-.i_bank:before {
-  content: "\e91d";
-}
-.i_phone:before {
-  content: "\e91a";
-}
-.i_university:before {
-  content: "\e91b";
-}
-.i_windows:before {
-  content: "\e945";
-}
-.i_close:before {
-  content: "\e928";
-}
-.i_blog:before {
-  content: "\e91e";
-}
-.i_arrow-left:before {
-  content: "\e92a";
-}
-.i_finish:before {
-  content: "\e92f";
-}
-.i_pdf:before {
-  content: "\e92c";
-}
-.i_menu:before {
-  content: "\e932";
+.i_desp:before {
+  content: "\e90c";
 }
 
-/* Image based icons */
-.i_graduate:before {
-  content: "\e92b";
-}
-.i_entrepreneur:before {
-  content: "\e92d";
-}
-.i_students:before {
-  content: "\e930";
+.i_problem:before {
+  content: "\e902";
 }

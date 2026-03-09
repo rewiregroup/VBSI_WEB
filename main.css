@@ -53,7 +53,7 @@ html {
 }
 
 body {
-    color: #000;
+    color: #fff;
     background-size: cover;
     cursor: default;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Oxygen-Sans", "Ubuntu", "Cantarell", "Helvetica Neue", sans-serif;
@@ -106,7 +106,7 @@ a {
 }
 
 /* Tile */
-.tile {
+/* .tile {
   border-radius: 15px;
   border: 1px solid #8c8c8c33;
   background: #fff;
@@ -118,7 +118,7 @@ h4 {
   font-size: 20px;
   font-weight: 500;
   padding: 25px;
-}
+} */
 
 /* Buttons */
 .btn {
