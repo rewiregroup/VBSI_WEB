@@ -37,3 +37,32 @@
 .i_problem:before {
   content: "\e902";
 }
+
+
+.i_college:before {
+  content: "\e904";
+}
+
+.i_cash_control:before {
+  content: "\e905";
+}
+
+.i_investor:before {
+  content: "\e906";
+}
+
+.i_trader:before {
+  content: "\e907";
+}
+
+.i_business:before {
+  content: "\e908";
+}
+
+.i_cancel:before {
+  content: "\e909";
+}
+
+.i_close:before {
+  content: "\e90a";
+}

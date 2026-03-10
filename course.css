@@ -319,7 +319,7 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 70px;
 }
 .tiles > div > h2{font-size: 34px;
     font-weight: 100;}
@@ -404,9 +404,142 @@
 }
 .sol_3 ul li p{    margin-top: 12px;}
 
+/* Who is it for */
+.wif{}
+.wif h2{}
+.wif > div{}
+.wif > .one > p{}
+.wif > .one > ul{display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+    gap: 16px;}
+.wif > .one > ul li{     border: 1px solid #8c8c8c33;
+    background: #ffffff0a;
+    border-radius: 25px;
+    padding: 25px;
+    position: relative;
+    display: grid;
+    gap: 20px;}
+.wif > .one > ul li > span{    color: #a17a07;
+    font-size: 11px;
+    position: absolute;
+    right: 24px;
+    top: 25px;}
+.wif > .one > ul li > div{    display: flex;
+    align-items: center;
+    gap: 16px;}
+.wif > .one > ul li > div > span{    background: #a17a0730;
+    height: 40px;
+    border-radius: 12px;
+    width: 40px;
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;}
+.wif > .one > ul li > div > span i{    color: #f3b90f;    font-size: 20px;}
+.wif > .one > ul li > div > h6{    font-size: 16px;
+    line-height: 25px;
+    padding-right: 25px;}
+.wif > .one > ul li > p{    font-size: 13px;
+    color: #ffffff82;
+    line-height: 20px;}
+.wif > .one > ul li > label{    font-size: 12px;
+    padding: 0 16px;
+    line-height: 16px;
+    border-left: 2px solid #a17a077d;
+    display: block;}
+
+.winf{    border: 1px solid #ff000033;
+    background: #ffffff0a;
+    border-radius: 25px;
+    margin-top: 25px;
+    padding: 25px;
+    display: grid;
+    gap: 25px;}
+.winf > p{   color: #f6b623;font-size: 14px;}
+.winf h2{    font-weight: 100;
+    display: flex;
+    gap: 16px;}
+.winf h2 i{    color: #ff3d3d;
+    font-weight: 100;}
+.winf ul{display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+    gap: 16px;}
+.winf ul li{      display: flex;
+    gap: 16px;
+    align-items: center;
+    font-size: 14px;
+    opacity: 0.7;}
+.winf ul li i{    color: #ff3d3d;}
+.winf ul li p{ }
+
+/* Curriculum */
+.curriculum {
+}
+
+.curriculum h2{}
+.curriculum > p{}
+.curriculum > ul{       padding: 0 0 0 30px; position: relative;  display: grid;
+    gap: 16px;}
+.curriculum > ul::before{
+  content: "";
+   left: 0;
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    #88721b 0%,
+    #88721b 1%,
+    transparent 100%
+  );
+  filter: drop-shadow(0 0 6px rgba(255, 200, 0, 0.8));
+}
+.curriculum > ul > li{ border: 1px solid #8c8c8c33;
+    background: #ffffff0a;
+    border-radius: 25px;
+    padding: 25px;}
+.curriculum > ul > li > button {    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    align-items: center;
+    color: #fff;
+    text-align: left;}
+.curriculum > ul > li > button > i{    font-size: 20px;
+    font-weight: 100;}
+.curriculum > ul > li > button  > div{    display: flex;
+    gap: 16px;
+    align-items: center;}
+.curriculum > ul > li > button  > div > span{    background: #f6b623;
+    font-size: 11px;
+    width: 30px;
+    height: 10px;
+    padding: 6px 2px;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #000;}
+.curriculum > ul > li > button  > div > div{    display: grid;
+    gap: 5px;}
+.curriculum > ul > li > button  > div > div > h6{    font-size: 17px;}
+.curriculum > ul > li > button  > div > div > p{    color: #f6b623;}
+
+.curriculum > ul > li > div{display: none;}
+.curriculum > ul > li > div > p{}
+.curriculum > ul > li > div > div{}
+.curriculum > ul > li > div > div > p{}
+.curriculum > ul > li > div > div > ul{}
+.curriculum > ul > li > div > div > ul li{}
+.curriculum > ul > li > div > div > ul li i{}
+.curriculum > ul > li > div > div > ul li span{}
+.curriculum > ul > li > div > div > div{}
+.curriculum > ul > li > div > div > div p{}
+
 
 /* Enquiry Form */
-.enquiry{        width: 360px;
+.enquiry{        width: 280px;
     height: fit-content;
     border: 1px solid #8c8c8c33;
     border-radius: 7px;
