@@ -499,19 +499,32 @@
 .curriculum > ul > li{ border: 1px solid #8c8c8c33;
     background: #ffffff0a;
     border-radius: 25px;
-    padding: 25px;}
+    padding: 25px;position: relative}
+.curriculum > ul > li.active{    border: 1px solid #efb83145;}
 .curriculum > ul > li > button {    display: flex;
     justify-content: space-between;
     width: 100%;
     align-items: center;
     color: #fff;
     text-align: left;}
+.curriculum > ul > li:before{    content: '';
+    display: block;
+    height: 15px;
+    width: 15px;
+    background: #120b12;
+    border-radius: 50%;
+    border: 2px solid #ffffff42;
+    position: absolute;
+    left: -40px;}
+.curriculum > ul > li.active:before{border-color: #f6b623;
+    background: #f6b623;
+    box-shadow: 0 0 17px #f6b62391;}
 .curriculum > ul > li > button > i{    font-size: 20px;
     font-weight: 100;}
 .curriculum > ul > li > button  > div{    display: flex;
     gap: 16px;
     align-items: center;}
-.curriculum > ul > li > button  > div > span{    background: #f6b623;
+.curriculum > ul > li > button  > div > span{     background: #ffffff2e;
     font-size: 11px;
     width: 30px;
     height: 10px;
@@ -520,22 +533,124 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #000;}
+    color: #ffffffad;}
+.curriculum > ul > li.active > button  > div > span{    background: #f6b623;
+    color: #000000e3;}
 .curriculum > ul > li > button  > div > div{    display: grid;
     gap: 5px;}
 .curriculum > ul > li > button  > div > div > h6{    font-size: 17px;}
 .curriculum > ul > li > button  > div > div > p{    color: #f6b623;}
 
-.curriculum > ul > li > div{display: none;}
-.curriculum > ul > li > div > p{}
+.curriculum > ul > li > div{    border-top: 1px solid #ffffff0a;
+    margin-top: 25px;
+    padding-top: 15px;}
+.curriculum > ul > li > div > p{    font-size: 13px;
+    line-height: 20px;
+    padding: 10px 0;}
 .curriculum > ul > li > div > div{}
-.curriculum > ul > li > div > div > p{}
-.curriculum > ul > li > div > div > ul{}
-.curriculum > ul > li > div > div > ul li{}
-.curriculum > ul > li > div > div > ul li i{}
+.curriculum > ul > li > div > div > p{    color: #f6b623;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 20px 0 16px 0;}
+.curriculum > ul > li > div > div > ul{    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+    gap: 12px;}
+.curriculum > ul > li > div > div > ul li{font-size: 13px;}
+.curriculum > ul > li > div > div > ul li i{color: #f6b623;}
 .curriculum > ul > li > div > div > ul li span{}
-.curriculum > ul > li > div > div > div{}
+.curriculum > ul > li > div > div > div{    margin-top: 25px;
+    background: #ddc25b0a;
+    border-radius: 11px;
+    padding: 16px;
+    border: 1px solid #ddc25b12;
+    font-size: 13px;
+    font-style: italic;}
 .curriculum > ul > li > div > div > div p{}
+
+/* Format */
+
+.format{}
+.format > h2{}
+.format > p{}
+.format > div{      margin-top: 16px;     border: 1px solid #8c8c8c33;
+    background: #ffffff0a;
+    border-radius: 25px;
+    padding: 25px;
+    position: relative;
+    display: grid;
+    gap: 20px;}
+.format > div > h6{    color: #f6b623;
+    font-size: 12px;
+    font-weight: bold;}
+.format > div > p{      color: #f6b623;
+    font-size: 12px;
+    border-top: 1px solid #ffffff0a;
+    padding-top: 16px;
+    font-style: italic;}
+
+.provides {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(232px, 1fr));
+  gap: 24px;
+  justify-content: center;
+  
+}
+.provides li {
+  display: flex;
+  gap: 12px;
+}
+.provides li i {
+      color: #f6b623;
+    font-size: 16px;
+}
+.provides li p {
+  font-weight: 600;    line-height: 20px;
+}
+.provides li p span {
+ display: flex;
+    font-weight: 400;
+    color: #ffffff5c;
+    font-size: 13px;
+}
+
+/* Instructors */
+.instructor{}
+.instructor > h2{}
+.instructor > div{display: flex;
+    gap: 40px;}
+.instructor > div > img{    height: 507px;
+    border-radius: 25px;
+    border: 1px solid #ffffff24;}
+.instructor > div > div{}
+.instructor > div > div > div{    font-size: 16px;
+    line-height: 21px;
+    font-family: georgia;}
+.instructor > div > div > div > p{}
+.instructor > div > div > div > p:last-child{    font-style: italic;}
+.instructor > div > div > ul{    display: flex;
+    gap: 3px;
+    margin-top: 7px;}
+.instructor > div > div > ul > li{}
+.instructor > div > div > ul > li a{    background: #a17a0730;
+    height: 40px;
+    border-radius: 7px;
+    width: 40px;
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    align-items: center;}
+.instructor > div > div > ul > li i{    font-size: 25px;
+    color: #f6b623;}
+
+.personal{    border-radius: 25px;
+    padding: 25px 0;
+    position: relative;
+    display: grid;
+    gap: 10px;
+    margin-top: 16px;}
+.personal > h2{    font-size: 16px;}
+.personal > p{    font-size: 13px;
+    line-height: 21px;}
 
 
 /* Enquiry Form */
@@ -568,507 +683,72 @@
     cursor: pointer;} 
 
 
-
-.provides {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(232px, 1fr));
-  gap: 24px;
-  justify-content: center;
-  padding: 0 25px 25px 25px;
-}
-.provides li {
-  display: flex;
-  gap: 12px;
-}
-.provides li i {
-  font-size: 22px;
-}
-.provides li p {
-  font-weight: 600;
-}
-.provides li p span {
-  display: flex;
-  font-weight: 400;
-  color: #666;
-  font-size: 14px;
-}
-
-.payment {
-  padding: 0 25px 25px 25px;
-}
-.payment li {
-  display: flex;
-  gap: 12px;
-}
-.payment li i {
-  font-size: 22px;
-}
-.payment li p {
-  font-weight: 600;
-}
-.payment li p span {
-  display: flex;
-  font-weight: 400;
-  font-size: 14px;
-}
-
-.instructors {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(362px, 1fr));
-  gap: 28px;
-  justify-content: center;
-  padding: 0 25px 25px 25px;
-}
-.instructors li {
-  display: flex;
-  gap: 16px;
-}
-.instructors li img {
-  height: 70px;
-  width: 70px;
-}
-.instructors li div {
-}
-.instructors li div span {
-  font-weight: 500;
-  display: block;
-}
-.instructors li div label {
-  font-size: 14px;
-  color: #666;
-}
-.instructors li div p {
-  margin-top: 8px;
-}
-
-.session-content {
-  padding: 0 25px 25px 25px;
-  display: flex;
-  gap: 25px;
-}
-.subjects {
-  flex-shrink: 0;
-  width: 200px;
-}
-.subjects ul {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.subjects ul li {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 8px;
-  border-radius: 7px;
-}
-.subjects ul li span {
-}
-.subjects ul li p {
-}
-.subjects ul li.act {
-  background: #efece5;
-  font-weight: 500;
-}
-.subjects ul li.act span {
-}
-.subjects ul li.act p {
-}
-
-.chapter {
-}
-.chapter > div {
-}
-.chapter > div > i {
-}
-.chapter > div p {
-}
-.chapter > div p i {
-}
-.chapter label {
-}
-
-.lecture {
-}
-.lecture > div {
-}
-.lecture > div > i {
-}
-.lecture > div p {
-}
-.lecture > div p i {
-}
-.lecture label {
-}
-
-.asset {
-}
-.asset > div {
-}
-.asset > div > i {
-}
-.asset > div p {
-}
-.asset > div p i {
-}
-.asset span {
-}
-.asset label {
-}
-
-.cms {
-  width: 100%;
-}
-.cms span,
-.cms li > div label {
-  color: #666;
-  font-size: 14px;
-}
-.cms li {
-}
-.cms li > div {
-  display: flex;
-  justify-content: space-between;
-}
-.cms li > div > div {
-}
-.cms li > div > div > i {
-}
-.cms li > div > div p {
-}
-.cms li > div > div p i {
-}
-.cms li > div label {
-}
-.cms li > div label span {
-  color: #333;
-  font-size: 14px;
-}
-.cms div {
-  gap: 8px;
-  display: flex;
-  align-items: center;
-}
-.cms > ul {
-  padding: 10px 5px 10px 0;
-  margin-top: 5px;
-  border: 1px solid #8c8c8c33;
-  border-radius: 8px;
-}
-.cms i {
-  font-size: 19px;
-  color: #333;
-}
-.cms p {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-}
-.cms > ul > li {
-}
-.cms > ul > li > div {
-  padding: 8px 12px 8px 12px;
-}
-.cms > ul > li > ul {
-  overflow: hidden;
-  height: 0;
-}
-.cms > ul > li > ul > li {
-}
-.cms > ul > li > ul > li > div {
-  padding: 8px 12px 8px 40px;
-}
-.cms > ul > li > ul > li > ul {
-}
-.cms > ul > li > ul > li > ul > li {
-}
-.cms > ul > li > ul > li > ul > li > div {
-  padding: 8px 12px 8px 76px;
-}
-
-.text {
-  padding: 0 25px 25px 25px;
-}
-.text h2 {
-  margin: 20px 0 20px;
-  font-size: 24px;
-  font-weight: 600;
-  padding: 0;
-}
-.text h2:first-child {
-  margin: 0 0 15px;
-}
-.text h3 {
-  margin: 20px 0 20px;
-  font-size: 20px;
-  padding: 0;
-}
-.text p {
-  margin-bottom: 20px;
-  font-size: 16px;
-}
-.text ol,
-.text ul {
-  padding-left: 15px;
-}
-.text ol li,
-.text ul li {
-  list-style: decimal;
-  padding: 0 0 15px 15px;
-}
-.text blockquote {
-  border-left: 2px solid #a9acb7;
-  margin: 25px 0;
-  padding: 10px 10px 10px 20px;
-  background: #f9fafe;
-}
-.text blockquote p {
-  margin: 0;
-}
-
-.learning {
-  padding-bottom: 25px;
-}
-.learning h2 {
-}
-
-.learning ul {
-  gap: 15px;
-}
-.learning ul li {
-  border: 1px solid #8c8c8c33;
-  width: 230px;
-  flex-shrink: 0;
-  padding: 20px;
-  border-radius: 7px;
-}
-
-.learning ul li p {
-  margin-top: 15px;
-  font-size: 14px;
-}
-
-.learning ul li h3 {
-  padding: 0;
-}
-
-.requirement {
-  margin: 0 25px 20px;
-  border-bottom: 1px solid #8c8c8c33;
-  padding-bottom: 15px;
-}
-.requirement h3 {
-  padding: 0;
-  font-size: 16px;
-}
-.requirement ul {
-  margin-top: 10px;
-}
-.requirement li {
-  display: flex;
-  gap: 12px;
-  padding: 8px 0;
-}
-.requirement li span {
-}
-.requirement li span i {
-}
-.requirement li p {
-}
-
-.faq {
-  margin: 0 25px 25px 25px;
-  border: 1px solid #8c8c8c33;
-  border-radius: 7px;
-}
-.faq li {
-  border-bottom: 1px solid #8c8c8c33;
-}
-.faq li div {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 16px;
-}
-.faq li div p {
-}
-.faq li > p {
-  display: none;
-}
-.faq li i {
-  transition: transform 0.3s ease-out;
-}
-.faq li:last-child {
-  border: none;
-}
-
-.audience {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(362px, 1fr));
-  gap: 12px;
-  justify-content: center;
-  padding: 0 25px 25px 25px;
-}
-.audience > li {
-  display: flex;
-  align-items: normal;
-  gap: 16px;
-  border: 1px solid #8c8c8c33;
-  border-radius: 7px;
-  padding: 16px;
-}
-.audience > li i {
-  font-size: 24px;
-  margin-top: 3px;
-}
-.audience > li div {
-}
-.audience > li h3 {
-  padding: 0;
-  font-size: 16px;
-}
-.audience > li ul {
-}
-.audience > li ul li {
-  padding: 10px 0 0 0;
-}
-
-.outcomes {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(362px, 1fr));
-  gap: 12px;
-  justify-content: center;
-  padding: 0 25px 25px 25px;
-}
-.outcomes li {
-  display: flex;
-  align-items: normal;
-  gap: 16px;
-}
-.outcomes li i {
-  font-size: 23px;
-  margin-top: 3px;
-}
-.outcomes li div {
-}
-.outcomes li h3 {
-  padding: 0;
-  font-size: 16px;
-}
-.outcomes li p {
-}
-
-.gallery {
-  padding: 0 0 25px 0;
-}
-.gallery > div {
-  gap: 15px;
-}
-.gallery > div span {
-  display: flex;
-  height: 280px;
-  background: #efefef;
-  width: 230px;
-  flex-shrink: 0;
-  border-radius: 7px;
-}
-
-.documents {
-  padding: 0 25px 25px 25px;
-}
-.documents li:first-child {
-  padding-top: 0;
-}
-.documents li:last-child {
-  border: none;
-}
-.documents li {
-  gap: 16px;
-  border-bottom: 1px solid #8c8c8c33;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 15px 0;
-}
-.documents li > div {
-  display: flex;
-  gap: 12px;
-}
-.documents li > div i {
-  font-size: 24px;
-}
-.documents li > div div {
-}
-.documents li > div h3 {
-  padding: 0;
-  font-size: 16px;
-}
-.documents li > div p {
-}
-.documents li button {
-}
-
-.companies {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(144px, 1fr));
-  gap: 12px;
-  padding: 0 25px 25px 25px;
-}
-.companies span {
-  text-align: center;
-  border: 1px solid #8c8c8c33;
-  border-radius: 7px;
-  padding: 8px 8px 4px 8px;
-}
-.companies img {
-  height: 25px;
-}
+/* Certificate */
+.certificate{}
+.certificate > h2{}
+.certificate > p{}
+.certificate > div{display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;}
+.certificate > div img{    width: 53%;}
+.certificate > div > div{}
+.certificate > div > div > h6{    font-size: 27px;
+    font-weight: 100;}
+.certificate > div > div > span{    color: #f6b623;
+    font-weight: bold;}
+.certificate > div > div > p{    padding: 16px 0;
+    line-height: 20px;
+    font-size: 12px;
+    color: #ffffffb5;}
+.certificate > div > div > ul{    display: grid;
+    gap: 5px;}
+.certificate > div > div > ul li{    font-size: 13px;
+    display: flex;
+    gap: 12px;
+    align-items: center;}
+.certificate > div > div > ul li i{    font-size: 13px;
+    color: #f6b623;
+    background: #a17a0730;
+    height: 23px;
+    border-radius: 34px;
+    width: 23px;
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    align-items: center;}
+.certificate > div > div > ul li label{}
+.certificate > div > div > label{    font-size: 12px;
+    padding: 0 16px;
+    line-height: 16px;
+    border-left: 2px solid #a17a077d;
+    display: block;
+    margin-top: 20px;
+    color: #ffffff7d;}
 
 
-
-
-
-
-.footer{margin-top: 100px;}
-
-
-
-@media (max-width: 1180px) {
-  .content.box {
-    max-width: 850px;
-}
-  .info h1 {
-    font-size: 24px;
-  }
-  .sessions {
-    margin-top: 0;
-  }
-}
-
-@media (max-width: 920px) {
-  .content.box {
-    max-width: 640px;
-}
-.preview {
-  padding-bottom: 100%;
-  width: 100%;
-}
-}
-
-@media (max-width: 580px) {
-  .content.box {
-    max-width: 100%;
-    padding: 0;
-    margin-top: 46px;
-}
-.tile {
-  border-radius: 0;}
-
-  .cover {
-    padding: 25px 8px;
-}
-.mob_timer{    display: flex;}
-.switch_mob{display: none;}
-
-}
-
+.wim{    display: flex;
+    gap: 25px;
+    margin-top: 34px;}
+.wim > div{    flex: 1;
+    border: 1px solid #ff000033;
+    background: #ffffff0a;
+    border-radius: 25px;
+    padding: 25px;
+    display: grid;
+    gap: 20px;
+    border-top: 2px solid #ff000033;}
+.wim > div > p{}
+.wim > div > p i{color: #ff3d3d;}
+.wim > div > ul{    display: grid;
+    gap: 12px;}
+.wim > div > ul li{    display: flex;
+    gap: 13px;
+    font-size: 13px;}
+.wim > div > ul li i{    color: #ff3d3d;}
+.wim > div > ul li p{}
+.wim > div:last-child{    border: 1px solid #efb83145;
+    border-top: 2px solid #efb83145;}
+.wim > div:last-child > p{}
+.wim > div:last-child > p > i{    color: #f6b623;}
+.wim > div:last-child li i{    color: #f6b623;}

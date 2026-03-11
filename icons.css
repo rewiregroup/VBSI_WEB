@@ -66,3 +66,19 @@
 .i_close:before {
   content: "\e90a";
 }
+
+.i_kalki:before {
+  content: "\e90b";
+}
+
+.i_instagram:before {
+  content: "\e90d";
+}
+
+.i_linkedin:before {
+  content: "\e90e";
+}
+
+.i_check:before {
+  content: "\e90f";
+}
