@@ -105,3 +105,15 @@
 .i_check_outline:before {
   content: "\e915";
 }
+
+.i_users:before {
+  content: "\e916";
+}
+
+.i_refund:before {
+  content: "\e917";
+}
+
+.i_star-half:before {
+  content: "\e918";
+}

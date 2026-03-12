@@ -840,44 +840,172 @@
 /* PRICING */
 .pricing{}
 .pricing h2{}
-.pricing > div{}
+.pricing > div{    display: flex;
+    gap: 16px;}
 .pricing > div > div{}
 
-.cost{}
+.cost{    flex: 2;}
+.cost,.conssesion > div{    border: 1px solid #8c8c8c33;
+    background: #ffffff0a;
+    border-radius: 25px;
+    padding: 25px;
+    display: grid;
+    gap: 20px;}
 .cost > div{}
 
-.cost_one{}
-.cost_one h5{}
-.cost_one ul{}
-.cost_one ul li{}
-.cost_one ul li i{}
-.cost_one span{}
+.cost_one{    display: grid;
+    gap: 16px;}
+.cost_one h5,.cost_two h5{font-size: 16px;}
+.cost_one ul{    display: grid;
+    gap: 10px;}
+.cost_one ul li{    display: flex;
+    gap: 12px;
+    font-size: 13px;
+    font-weight: normal;
+    color: #ffffffcc;}
+.cost_one ul li i{    color: #f6b623;}
+.cost_one span{    color: #f6b623;
+    font-size: 13px;
+    font-style: italic;}
 
-.cost_two{}
+.cost_two{border-top: 1px solid #ffffff0a;
+    padding-top: 20px;}
 .cost_two h5{}
-.cost_two > label{}
-.cost_two > span{}
-.cost_two > div{}
+.cost_two > label{    display: block;
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 16px;}
+.cost_two > span{    font-size: 13px;
+    color: #ffffff94;
+    display: block;
+    margin-top: 16px;}
+.cost_two > div{    font-size: 13px;
+    margin-top: 16px;
+    color: #ffffff94;
+    display: grid;
+    gap: 10px;}
 .cost_two > div > p{}
-.cost_two > div ul{}
+.cost_two > div ul{    display: grid;
+    gap: 7px;}
 .cost_two > div ul li{}
-.cost_two > div span{}
+.cost_two > div ul li i{    color: #ef444499;}
+.cost_two > div span{color: #fff;}
 
-.conssesion{}
-.conssesion > div{}
+.conssesion{    gap: 16px;
+    display: grid;    flex: 1.7;}
+.conssesion > div:last-child{    border: 1px solid #8c8c8c33;}
 
-.conssesion_one{}
-.conssesion_one > h5{}
-.conssesion_one > p{}
-.conssesion_one > h6{}
-.conssesion_one > span{}
-.conssesion_one > ul{}
-.conssesion_one > ul li{}
-.conssesion_one > label{}
+.conssesion > div{    border: 1px solid #efb83145;}
+.conssesion > div > h5,.conssesion_two h5{    font-size: 16px;
+    display: flex;
+    gap: 13px;
+}
+.conssesion > div > h5 i{    color: #f6b623;
+    font-weight: 100;}
+.conssesion > div > p{    font-size: 13px;
+    color: #ffffff94;}
+.conssesion > div > h6{    color: #f6b623;
+    font-size: 16px;}
+.conssesion > div > span{font-size: 13px;
+    color: #ffffff94;}
+.conssesion > div > ul{    display: grid;
+    gap: 7px;
+    font-size: 13px;
+    color: #ffffff94;}
+.conssesion > div > ul li{    display: flex;
+    gap: 8px;}
+.conssesion > div > ul li i{    color: #f6b623;}
+.conssesion > div > label{    color: #f6b623;
+    font-size: 13px;
+    font-style: italic;}
 
-.conssesion_two{}
-.conssesion_two h5{}
-.conssesion_two p{}
-.conssesion_two ul{}
-.conssesion_two ul li{}
-.conssesion_two label{}
+/* How to enroll */
+.getEnroll{}
+.getEnroll h2{}
+.getEnroll > div{    display: flex;
+    gap: 16px;}
+.getEnroll > div > div{    border: 1px solid #8c8c8c33;
+    background: #ffffff0a;
+    border-radius: 25px;
+    padding: 25px;
+    display: grid;
+    gap: 20px;
+    flex: 1;}
+.getEnroll > div > div h5{    font-size: 16px;}
+.getEnroll > div > div p{    font-size: 13px;
+    color: #ffffff94;}
+.getEnroll > div > div > div{    display: grid;
+    gap: 16px;}
+.getEnroll > div > div > div > span{color: #f6b623;
+    font-size: 14px;
+    font-weight: bold;}
+.getEnroll > div > div > div > label{    display: block;
+    font-size: 13px;
+    color: #ffffff94;}
+.getEnroll > div > div > div > ul{    display: grid;
+    gap: 7px;
+    font-size: 13px;
+    color: #ffffff94;}
+.getEnroll > div > div > div > ul li{display: flex;
+    gap: 8px;}
+.getEnroll > div > div > div > ul li i{    color: #f6b623;}
+
+
+/* Refund */
+.getEnroll > div.refund{border: 1px solid #ff000033;
+    background: #ffffff0a;
+    border-radius: 25px;
+    margin-top: 25px;
+    padding: 25px;
+    display: grid;
+    gap: 18px;}
+.refund h2{     color: #ff3d3d;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 7px;}
+.refund h2 i{    color: #ff3d3d;
+    font-size: 23px;
+    font-weight: normal;}
+.refund p{    font-size: 13px;
+    color: #ffffff94;}
+.refund span{    font-size: 13px;}
+
+
+/* Feedbacks */
+.feedbacks{}
+.feedbacks h2{}
+.feedbacks p{}
+.feedbacks ul{    display: flex;
+    gap: 16px;}
+.feedbacks ul li{    background: #fff;
+    border-radius: 25px;
+    color: #000;
+    padding: 20px;}
+.feedbacks ul li > div{}
+.feedbacks ul li > div img{height: 45px;}
+.feedbacks ul li > div > div{    display: flex;
+    gap: 11px;
+    align-items: center;}
+.feedbacks ul li > div > div > div{}
+.feedbacks ul li > div > div span{    font-weight: bold;}
+.feedbacks ul li > div > div label{      font-size: 12px;
+    color: #666;
+    display: block;}
+.feedbacks ul li > div > div:last-child{}
+.feedbacks ul li > div > div > div{}
+.feedbacks ul li > div > div > div i{ color: #ff6202;
+    font-size: 17px;}
+.feedbacks ul li > div > div > p{    font-weight: bold;
+    font-size: 13px;
+    color: #ff6202;}
+.feedbacks ul li > i{   }
+.feedbacks ul li > section{}
+.feedbacks ul li > section h5{    font-size: 14px;}
+.feedbacks ul li > section p{    font-family: georgia;
+    font-style: italic;
+    line-height: 21px;
+    padding: 10px 0 0 0;}
+
+.user-ratings{    margin: 10px 0;}
+.user-ratings > div{    display: flex;}
