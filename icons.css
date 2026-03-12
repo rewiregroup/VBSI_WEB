@@ -82,3 +82,26 @@
 .i_check:before {
   content: "\e90f";
 }
+
+.i_goal:before {
+  content: "\e910";
+}
+
+.i_chart:before {
+  content: "\e911";
+}
+
+.i_tree:before {
+  content: "\e912";
+}
+
+.i_arrow_long:before {
+  content: "\e913";
+}
+.i_tick:before {
+  content: "\e914";
+}
+
+.i_check_outline:before {
+  content: "\e915";
+}

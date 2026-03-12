@@ -752,3 +752,132 @@
 .wim > div:last-child > p{}
 .wim > div:last-child > p > i{    color: #f6b623;}
 .wim > div:last-child li i{    color: #f6b623;}
+
+
+/* Outcomes  */
+.outcomes{}
+.outcomes > h2{}
+.outcomes > p{    margin-top: 15px;
+    background: #ddc25b0a;
+    border-radius: 11px;
+    padding: 16px;
+    border: 1px solid #ddc25b12;
+    font-size: 13px;
+    font-style: italic;
+    text-align: center;}
+.outcomes > div{    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+    gap: 16px;}
+.outcomes > div > div{    border: 1px solid #8c8c8c33;
+    background: #ffffff0a;
+    border-radius: 25px;
+    padding: 25px;
+    position: relative;
+    display: grid;
+    gap: 20px;}
+
+.measurable{}
+.measurable h5,.real_one h5,.real_two h5{    font-size: 18px;
+}
+.measurable h5 i,.real_one h5 i,.real_two h5 i{ font-weight: 100;   color: #f6b623;}
+.measurable > label{    color: #f6b623;}
+.measurable > ul{    display: grid;
+    gap: 12px;}
+.measurable > ul > li{}
+.measurable > ul li h6{    font-size: 14px;
+    font-weight: 400;
+    display: flex;
+    gap: 12px;}
+.measurable > ul li h6 i{color: #f6b623;
+    font-weight: 100;
+    font-size: 15px;}
+.measurable > ul li p{font-size: 12px;
+    color: #ffffff85;
+    padding: 4px 0 0 27px;}
+.measurable > p{font-size: 12px;}
+
+.real{}
+.real > div{}
+
+.real_one{    display: grid;
+    gap: 10px;}
+.real_one h5{}
+.real_one h5 i{}
+.real_one label{     font-size: 13px;      margin-top: 16px; color: #ffffff94;}
+.real_one ul{    display: grid;
+    gap: 7px;}
+.real_one ul li{    display: flex;
+    align-items: center;
+    gap: 16px;}
+.real_one ul li span{    background: #ffffff12;
+    padding: 10px 16px;
+    border-radius: 10px;}
+.real_one ul li span:last-child{background: #a17a0730;
+    color: #f6b623;}
+.real_one ul li i{}
+.real_one > p{    font-size: 13px;color: #ffffff94;}
+
+.real_two{       display: grid;
+    gap: 16px;
+    font-size: 12px;
+    border-top: 1px solid #ffffff0a;
+    padding-top: 20px;
+    margin-top: 5px;}
+.real_two h5{}
+.real_two label{    font-size: 13px;
+    color: #ffffff94;}
+.real_two ul{    display: grid;
+    gap: 12px;}
+.real_two ul li{    font-size: 14px;
+    font-weight: 400;
+    display: flex;
+    gap: 12px;}
+.real_two ul li i{    color: #f6b623;
+    font-weight: 100;
+    font-size: 15px;}
+.real_two > p{}
+
+/* PRICING */
+.pricing{}
+.pricing h2{}
+.pricing > div{}
+.pricing > div > div{}
+
+.cost{}
+.cost > div{}
+
+.cost_one{}
+.cost_one h5{}
+.cost_one ul{}
+.cost_one ul li{}
+.cost_one ul li i{}
+.cost_one span{}
+
+.cost_two{}
+.cost_two h5{}
+.cost_two > label{}
+.cost_two > span{}
+.cost_two > div{}
+.cost_two > div > p{}
+.cost_two > div ul{}
+.cost_two > div ul li{}
+.cost_two > div span{}
+
+.conssesion{}
+.conssesion > div{}
+
+.conssesion_one{}
+.conssesion_one > h5{}
+.conssesion_one > p{}
+.conssesion_one > h6{}
+.conssesion_one > span{}
+.conssesion_one > ul{}
+.conssesion_one > ul li{}
+.conssesion_one > label{}
+
+.conssesion_two{}
+.conssesion_two h5{}
+.conssesion_two p{}
+.conssesion_two ul{}
+.conssesion_two ul li{}
+.conssesion_two label{}
