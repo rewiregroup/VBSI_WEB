@@ -9,7 +9,7 @@
 .cover {
   display: flex;
     column-gap: 34px;
-    padding: 25px 0;color: #fff;
+    padding: 34px 0;color: #fff;
 }
 
 .navigation {
@@ -95,8 +95,8 @@
 }
 
 .preview {
-      position: relative;
-    width: 34%;
+         position: relative;
+    width: 36%;
     flex-shrink: 0;
 }
 .preview img,.preview iframe {
@@ -322,7 +322,9 @@
   gap: 70px;
 }
 .tiles > div > h2{font-size: 34px;
-    font-weight: 100;}
+    font-weight: 100;
+    display: flex;
+    gap: 20px;}
 .tile > div:last-child {
   border: none;
 }
@@ -652,37 +654,6 @@
 .personal > p{    font-size: 13px;
     line-height: 21px;}
 
-
-/* Enquiry Form */
-.enquiry{        width: 280px;
-    height: fit-content;
-    border: 1px solid #8c8c8c33;
-    border-radius: 7px;
-    padding: 16px;
-    background: #ffffff0a;
-    display: grid;
-    gap: 16px;
-    margin-top: 55px;}
-.enquiry h2{}
-.enquiry p{font-size: 14px;}
-.enquiry form{    display: flex;
-    flex-direction: column;
-    gap: 12px;}
-.enquiry form input,.enquiry form textarea{     padding: 10px;
-    border-radius: 7px;
-    border: 1px solid #ffffff14;
-    background: #2b2034;
-    font-size: 14px;
-    color:#fff
-  }
-.enquiry form button{    padding: 10px;   border-radius: 7px;
-    background: #1d39f2;
-    color: #fff;
-    border: none;
-    font-size: 16px;
-    cursor: pointer;} 
-
-
 /* Certificate */
 .certificate{}
 .certificate > h2{}
@@ -1009,3 +980,120 @@
 
 .user-ratings{    margin: 10px 0;}
 .user-ratings > div{    display: flex;}
+
+
+/* Contact */
+.contact{}
+.contact > h2{}
+.contact > div{    display: flex;
+    gap: 16px;}
+.contact > div > div{    border: 1px solid #8c8c8c33;
+    background: #ffffff0a;
+    border-radius: 25px;
+    padding: 25px;
+    display: grid;
+    gap: 12px;
+    flex: 1;}    
+.contact > div > div h5{    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 15px;}
+.contact > div > div h5 i{    color: #c9961e;
+    font-size: 20px;
+    font-weight: normal;}
+.contact > div > div label{    font-size: 13px;
+    color: #ffffff94;}
+.contact > div > div > span{    font-size: 13px;
+    color: #ffffff94;}
+.contact > div > div > span > strong{    display: block;
+    color: #f6b623;
+    font-size: 14px;
+    font-weight: bold;}
+.contact > div > div > label:last-child{}
+.contact > div > div > ul{display: grid;
+    gap: 7px;}
+.contact > div > div > ul > li{ display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 13px;
+    color: #ffffff94;}
+.contact > div > div > ul > li i{color: #f6b623;}
+
+.contact div.contact_disclaimer{    margin-top: 16px;
+    background: #ddc25b0a;
+    border-radius: 11px;
+    padding: 16px;
+    border: 1px solid #ddc25b12;
+    font-size: 13px;
+    display: grid;}
+.contact div.contact_disclaimer h5{font-size: 15px;}
+.contact div.contact_disclaimer p{    font-size: 13px;
+    color: #ffffff94;}
+
+/* Disclaimer */
+.disclaimer{}
+.disclaimer h2{}
+.disclaimer h2 i{    color: #c9961e;}
+.disclaimer > div{    border: 1px solid #8c8c8c33;
+    background: #ffffff0a;
+    border-radius: 25px;
+    padding: 25px;
+    display: grid;
+    gap: 16px;
+    font-size: 13px;
+    color: #ffffff94;}
+.disclaimer > div > div{    display: grid;
+    gap: 16px;}
+.disclaimer > div > P{}
+.disclaimer > div ul{display: grid;
+    gap: 7px;}
+.disclaimer > div ul li{    display: flex;
+    gap: 7px;}
+.disclaimer > div ul li i{    color: #ef444499;}
+.disclaimer > div ul.yellow li i{    color: #c9961e;}
+.disclaimer > div > P:last-child{}
+
+.terms{}
+.terms > div > div p{}
+.terms > div > div  span{}
+.terms > div > div h6{font-size: 14px;
+    color: #fff;}
+
+/* Right Panel */
+aside .download{    margin-top: 55px;}
+.download > div{}
+.download > div h2{}
+.download > div p,.enquiry p{        font-size: 13px;
+    padding: 7px 0 0 0;
+    color: #ffffff82;}
+.download > div button{}
+.download > div button i{}
+.download > div button span{}
+
+
+.enquiry,.download{    width: 280px;
+    border: 1px solid #8c8c8c33;
+    border-radius: 15px;
+    padding: 25px;
+    background: #ffffff0a;
+    display: grid;
+    gap: 16px;
+    margin-top: 16px;}
+.enquiry h2,.download > div h2{    font-size: 16px;}
+/* .enquiry p{font-size: 14px;} */
+.enquiry form{    display: flex;
+    flex-direction: column;
+    gap: 12px;}
+.enquiry form input,.enquiry form textarea{     padding: 10px;
+    border-radius: 7px;
+    border: 1px solid #ffffff33;
+    background: #0000004a;
+    font-size: 14px;
+    color: #fff;
+  }
+.enquiry form button{    padding: 10px;   border-radius: 7px;
+    background: #1d39f2;
+    color: #fff;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;} 

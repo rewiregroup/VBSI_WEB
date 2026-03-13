@@ -117,3 +117,23 @@
 .i_star-half:before {
   content: "\e918";
 }
+
+.i_whatsapp:before {
+  content: "\e919";
+}
+
+.i_email:before {
+  content: "\e91a";
+}
+
+.i_note:before {
+  content: "\e91b";
+}
+
+.i_disclaimer:before {
+  content: "\e91c";
+}
+
+.i_download:before {
+  content: "\e91d";
+}

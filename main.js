@@ -1,0 +1,98 @@
+PI = window.PI || {
+    D: document,
+    W: window,
+};
+
+/*
+* Common init global to entire website:
+* */
+PI.Utils = {
+    init: function () {
+        // alert('hello');
+    },
+    // main user menu
+    ctxMenu: function () {
+        let e = $('._menu ');
+        if (e.length) {
+            e.on('click', function () {
+                e.toggleClass('act');
+            });
+        }
+
+        // stop event propogation
+        PI.Utils.stopPropogation(e.find('ul'));
+        // Click outside
+        PI.Utils.clickOutside(e, function () {
+            $('._menu ').removeClass('act');
+        });
+
+    },
+
+
+};
+
+/*
+* PI Generic Ajax object:
+* Methods to submit data.
+* */
+PI.HTTP = {
+    /**
+     * Make an HTTP request.
+     * @param {string} method - HTTP method (GET, POST, PUT, DELETE).
+     * @param {string} url - The URL to request.
+     * @param {object} data - The data to send in the request body.
+     * @param {object} headers - The headers that can be sent in request
+     * @param {function} callback - Callback function for handling the response.
+     */
+    request: async function (method, url, data, headers, callback) {
+        const token = this.getExpiry();
+        if (token) {
+            await this.validateExpiry();
+        }
+
+        $.ajax({
+            url: url,
+            type: method,
+            data: JSON.stringify(data),
+            // data: data,
+            headers: headers,
+            xhrFields: {
+                withCredentials: true
+            },
+            contentType: method === 'GET' ? 'application/x-www-form-urlencoded; charset=UTF-8' : 'application/json',
+
+            success: function (response) {
+                callback(null, response);
+            },
+            error: function (xhr, _) {
+                callback(xhr, null);
+            }
+        });
+    },
+
+    // Helper methods for common HTTP methods
+
+    get: function (url, data, callback) {
+        if (typeof (data) === 'function') {
+            callback = data;
+            data = {};
+        }
+        return this.request('GET', url, data, {}, callback);
+    },
+
+    post: function (url, data, callback) {
+        if (typeof (data) === 'function') {
+            callback = data;
+            data = {};
+        }
+        return this.request('POST', url, data, {}, callback);
+    },
+
+};
+
+/*
+* Entry point
+* */
+document.addEventListener('DOMContentLoaded', function () {
+    PI.Utils.init();
+});
