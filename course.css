@@ -12,16 +12,31 @@
     padding: 34px 0;color: #fff;
 }
 
-.navigation {
+.navigation {    padding: 7px 0;
      margin-top: 43px;position: relative
 }
+.content.fixed .navigation{    border-bottom: 1px solid #6c6c6c33;
+    background: #222222cf;
+    left: 0;
+    right: 0;z-index: 2;
+    position: fixed;
+    top: 4px;    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);}
+.content.fixed .navigation .shine-line{display: none;}
+.content.fixed .navigation .course-nav{    z-index: 2;
+    margin: auto;
+    max-width: 1128px;
+    position: relative;}
+
+.content.fixed .page{margin-top: 170px;}
+
 
 .course-nav {
   display: flex;
   align-items: center;
 }
 .course-nav > ul {
-  gap: 10px;
+  gap: 7px;
   display: flex;
   padding: 0 8px;
 }
@@ -187,13 +202,6 @@
 }
 
 
-
-
-
-
-
-
-
 .category {
      background: linear-gradient(to right, #bb3bff 0, #1970ff 100%);
     -webkit-background-clip: text;
@@ -321,6 +329,8 @@
   flex-direction: column;
   gap: 70px;
 }
+.tiles > div{ display: grid;
+    gap: 25px;}
 .tiles > div > h2{font-size: 34px;
     font-weight: 100;
     display: flex;
@@ -344,8 +354,7 @@
 
 /* The Problem  */
 
-.problem{    display: grid;
-    gap: 16px;}
+.problem{   }
 .problem h2{
     
 }
@@ -365,12 +374,12 @@
     width: 100%;
     align-items: center;    padding: 22px;}
 .accord li button div{    display: flex;
-    gap: 19px;
+    gap: 19px;    font-size: 16px;
     align-items: center;}
 .accord li button div i{color: #c9961e;
-    font-size: 16px;}
-.accord li button p{    font-size: 15px;}
-.accord li button > i{font-size: 18px;}
+    }
+.accord li button p{  }
+.accord li button > i{}
 
 
 .core_issue{    padding: 0 0 0 22px;
@@ -1060,7 +1069,19 @@
     color: #fff;}
 
 /* Right Panel */
-aside .download{    margin-top: 55px;}
+aside {
+       position: sticky;
+    top: 20px;
+    padding-top: 64px;
+    height: fit-content;
+    display: grid;
+    gap: 16px;
+}
+
+aside.fixed {padding-top: 97px;}
+
+
+/* aside .download{    margin-top: 55px;} */
 .download > div{}
 .download > div h2{}
 .download > div p,.enquiry p{        font-size: 13px;
@@ -1075,10 +1096,8 @@ aside .download{    margin-top: 55px;}
     border: 1px solid #8c8c8c33;
     border-radius: 15px;
     padding: 25px;
-    background: #ffffff0a;
     display: grid;
-    gap: 16px;
-    margin-top: 16px;}
+    gap: 16px;}
 .enquiry h2,.download > div h2{    font-size: 16px;}
 /* .enquiry p{font-size: 14px;} */
 .enquiry form{    display: flex;

@@ -8,6 +8,7 @@ PI = window.PI || {
 * */
 PI.Utils = {
     init: function () {
+        PI.Utils.stickyNavigation();
         // alert('hello');
     },
     // main user menu
@@ -27,6 +28,44 @@ PI.Utils = {
         });
 
     },
+
+     // sticky navigation
+    stickyNavigation: function () {
+
+        const header = PI.D.querySelector('.header');
+        const nav = PI.D.querySelector('.navigation');
+        const content = PI.D.querySelector('.content');
+        const aside = PI.D.querySelector('.rightPanel');
+
+    if (!header || !nav) return;
+
+    // const headerBottom = header.offsetTop + header.offsetHeight;
+    const navOffsetTop = nav.offsetTop;
+    const asideOffsetTop = nav.offsetTop;
+
+    function toggleNav() {
+
+        if (PI.W.scrollY + header.offsetHeight >= asideOffsetTop + 205) {
+            aside.classList.add('fixed');
+        } else {
+            aside.classList.remove('fixed');
+        }
+        
+
+        if (PI.W.scrollY + header.offsetHeight >= navOffsetTop + 70) {
+            content.classList.add('fixed');
+            
+        } else {
+            content.classList.remove('fixed');
+        }
+
+    }
+
+    PI.W.addEventListener('scroll', toggleNav);
+    PI.W.addEventListener('resize', toggleNav);
+
+    toggleNav();
+    }
 
 
 };
