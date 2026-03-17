@@ -9,6 +9,7 @@ PI = window.PI || {
 PI.Utils = {
     init: function () {
         PI.Utils.stickyNavigation();
+         PI.Utils.accordion();
         // alert('hello');
     },
     // main user menu
@@ -65,7 +66,35 @@ PI.Utils = {
     PI.W.addEventListener('resize', toggleNav);
 
     toggleNav();
-    }
+    },
+
+    // Accordion
+    accordion: function () {
+    const accordions = document.querySelectorAll('.accord li');
+
+    if (!accordions.length) return;
+
+    accordions.forEach(li => {
+        const btn = li.querySelector('button');
+
+        if (!btn) return;
+
+        btn.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            const isActive = li.classList.contains('active');
+
+            // Close all (single open behavior)
+            accordions.forEach(item => item.classList.remove('active'));
+
+            // Toggle current
+            if (!isActive) {
+                li.classList.add('active');
+            }
+        });
+    });
+},
 
 
 };

@@ -331,7 +331,8 @@
 }
 .tiles > div{ display: grid;
     gap: 25px;}
-.tiles > div > h2{font-size: 34px;
+    .tiles > div > section{display: grid;gap:7px;}
+.tiles > div > section >  h2{font-size: 34px;
     font-weight: 100;
     display: flex;
     gap: 20px;}
@@ -350,7 +351,14 @@
 }
 
 
-
+.nav_tag{    font-weight: bold;
+    font-size: 11px;
+    color: #f6b623;
+    background: #f6b62317;
+    width: fit-content;
+    padding: 7px 16px;
+    border: 1px solid #f6b623;
+    border-radius: 34px;}
 
 /* The Problem  */
 
@@ -364,9 +372,19 @@
 
 .accord{display: grid;
     gap: 7px;}
-.accord li{border: 1px solid #8c8c8c33;    background: #ffffff0a;
+.accord li{border: 1px solid #8c8c8c33;transition: all 0.3s ease;
+    overflow: hidden;  background: #ffffff0a;
     border-radius: 7px;}
-.accord li > div{display: none;}
+.accord li:hover{       border-color: #90701ea3;}
+.accord li > div{ max-height: 0;line-height: 18px;
+    overflow: hidden;    color: #ffffff82;    font-size: 13px;
+    transition: max-height 0.4s ease, padding 0.3s ease;
+    padding: 0 22px;}
+.accord li.active{    border-color: #90701ea3;}
+.accord li.active > div {    padding-bottom: 22px;
+
+max-height: 500px; /* large enough */
+}
 .accord li h5{}
 .accord li button{color: #fff;
     display: flex;
@@ -379,22 +397,81 @@
 .accord li button div i{color: #c9961e;
     }
 .accord li button p{  }
-.accord li button > i{}
+.accord li button > i{transition: transform 0.3s ease;}
+.accord li.active > i {
+    transform: rotate(180deg);
+}
 
 
-.core_issue{    padding: 0 0 0 22px;
-    margin-top: 34px;}
+.core_issue{     padding: 22px 22px 0 0;}
 .core_issue > div{  }
-.core_issue  h3{      font-weight: normal;
+.core_issue  h3{     font-weight: normal;
     display: flex;
     gap: 20px;
-    align-items: center;}
+    align-items: center;
+    font-size: 25px;}
 .core_issue > h3 i {
     color: #cf2424;}
 .core_issue > h3 span{}
-.core_issue p{     padding: 7px 25px 25px 37px;}
+.core_issue p{      padding: 7px 25px 25px 45px;
+    line-height: 25px;}
 
 /* Solution */
+.solution{}
+.solution > div{    display: grid;
+    gap: 25px;}
+.tiles .solution > section > h2{    font-weight: bold;
+    font-size: 54px;}
+
+.sol_1{}
+.sol_1 label,.sol_2 > h5{     color: #f6b623;
+    font-weight: bold;
+    font-size: 16px;}
+    .sol_1 > p{    font-size: 16px;
+    margin-top: 11px;
+    color: #ffffffcc;
+    line-height: 24px;}
+
+.sol_2 {}
+.sol_2 > h5{}
+.sol_2 > label{    margin-top: 7px;
+    display: block;}
+.sol_2 >p{    margin-top: 11px;
+    display: flex;
+    gap: 7px;
+    align-items: center;}
+.sol_2 >p > span{background: #15996f2e;
+    border: 1px solid #15996f;
+    color: #15996f;
+    border-radius: 25px;
+    padding: 4px 6px;
+    font-size: 13px;
+    font-weight: bold;
+    display: flex;
+    gap: 5px;
+    align-items: center;}
+.sol_2 >p > span > i{}
+
+.sol_not{    margin-top: 30px;
+    display: grid;
+    gap: 7px;}
+.sol_not > h5{color: #cf2424;
+    font-weight: bold;
+    font-size: 16px;}
+.sol_not > div{    display: flex;
+    gap: 7px;}
+.sol_not > div > span{    background: #cf242414;
+    border: 1px solid #cf2424;
+    color: #cf2424;
+    border-radius: 25px;
+    padding: 4px 6px;
+    font-size: 13px;
+    font-weight: bold;
+    display: flex;
+    gap: 5px;
+    align-items: center;}
+.sol_not > div > span i{}
+
 .sol_3{}
 .sol_3 h5{}
 .sol_3 p{   }
@@ -1103,6 +1180,7 @@ aside.fixed {padding-top: 97px;}
 .enquiry form{    display: flex;
     flex-direction: column;
     gap: 12px;}
+.enquiry form input:focus,.enquiry form textarea:focus{ border-color: #90701ea3;}
 .enquiry form input,.enquiry form textarea{     padding: 10px;
     border-radius: 7px;
     border: 1px solid #ffffff33;
