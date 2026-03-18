@@ -146,7 +146,7 @@
 }
 .info h1 {
   margin-top: 10px;
-  font-size: 43px;
+  font-size: 52px;
   font-weight: 500;
 }
 
@@ -332,7 +332,7 @@
 .tiles > div{ display: grid;
     gap: 25px;}
     .tiles > div > section{display: grid;gap:7px;}
-.tiles > div > section >  h2{font-size: 34px;
+.tiles > div > section >  h2{font-size: 43px;
     font-weight: 100;
     display: flex;
     gap: 20px;}
@@ -398,7 +398,7 @@ max-height: 500px; /* large enough */
     }
 .accord li button p{  }
 .accord li button > i{transition: transform 0.3s ease;}
-.accord li.active > i {
+.accord li.active button i {
     transform: rotate(180deg);
 }
 
@@ -432,25 +432,20 @@ max-height: 500px; /* large enough */
     color: #ffffffcc;
     line-height: 24px;}
 
-.sol_2 {}
+.sol_2 {    margin: 25px 0;}
 .sol_2 > h5{}
-.sol_2 > label{    margin-top: 7px;
+.sol_2 > label{      color: #ffffffcc;  margin-top: 7px;
     display: block;}
-.sol_2 >p{    margin-top: 11px;
+.sol_2 >p{      margin-top: 11px;
     display: flex;
-    gap: 7px;
-    align-items: center;}
-.sol_2 >p > span{background: #15996f2e;
-    border: 1px solid #15996f;
-    color: #15996f;
-    border-radius: 25px;
-    padding: 4px 6px;
-    font-size: 13px;
-    font-weight: bold;
+       gap: 16px;}
+.sol_2 >p > span,.sol_not > div > span{  font-size: 14px;
     display: flex;
     gap: 5px;
-    align-items: center;}
-.sol_2 >p > span > i{}
+    align-items: center;
+    color: #fff;}
+.sol_2 >p > span > i{color: #15996f;
+    font-size: 16px;}
 
 .sol_not{    margin-top: 30px;
     display: grid;
@@ -459,45 +454,77 @@ max-height: 500px; /* large enough */
     font-weight: bold;
     font-size: 16px;}
 .sol_not > div{    display: flex;
-    gap: 7px;}
-.sol_not > div > span{    background: #cf242414;
-    border: 1px solid #cf2424;
-    color: #cf2424;
-    border-radius: 25px;
-    padding: 4px 6px;
-    font-size: 13px;
-    font-weight: bold;
-    display: flex;
-    gap: 5px;
-    align-items: center;}
-.sol_not > div > span i{}
+    gap: 16px;}
+.sol_not > div > span{}
+.sol_not > div > span i{color: #cf2424;
+    font-size: 16px;}
 
-.sol_3{}
-.sol_3 h5{}
-.sol_3 p{   }
-.sol_3 ul{    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
-    gap: 16px;
+.sol_3{
+    display: grid;
+    gap: 16px;}
+.sol_3 > div{ }
+.sol_3 > div >  h5{    font-size: 16px;font-weight: normal;}
+.sol_3 > div > p{      font-size: 25px; }
+.sol_3 ul{      display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 7px;
     justify-content: center;}
-.sol_3 ul li{     background: #ffffff;
-    border-radius: 7px;
-    padding: 20px;
-    color: #000; }
-.sol_3 ul li h6{    font-size: 25px;position:relative;
-    color: #000;
-    background: linear-gradient(to right, #2f0744 0, #8403cf 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;}
-.sol_3 ul li h6 span{    font-size: 14px;
-}
-.sol_3 ul li p{    margin-top: 12px;}
+.sol_3 ul li{ border: 1px solid #28200d;
+    background: #0000004f;
+    border-radius: 25px;
+    padding: 25px;
+    position: relative;
+    display: grid;
+    gap: 7px;}
+.sol_3 ul li > div{    display: grid;
+    gap: 7px;}
+.sol_3 ul li span{ letter-spacing: 1px;   text-transform: uppercase;
+    color: #f6b623;    font-size: 12px;}
+.sol_3 ul li h6{      font-size: 25px;}
+.sol_3 ul li h6 span{}
+.sol_3 ul li p{       font-size: 14px;
+    color: #ffffff82;
+    line-height: 20px;}
+
+.sol_4{    border: 1px solid #8c8c8c33;
+    background: #ffffff0a;
+    border-radius: 25px;
+    padding: 25px;
+    position: relative;
+    display: grid;
+    gap: 7px;}
+.sol_4 > h5{       text-transform: uppercase;
+    color: #f6b623;}
+.sol_4 > label{}
+.sol_4 > div{    padding: 10px 0;
+    display: flex;
+    gap: 25px;}
+.sol_4 > div span{}
+.sol_4 > div span i{color: #f6b623;}
+.sol_4 > p {font-size: 14px;
+    color: #ffffff82;}
+.sol_4 > p strong{    color: #f6b623;
+    font-weight: normal;}
+
+.sol_5{}
+.sol_5 i{    color: #ffffff2e;
+    font-size: 43px;
+    font-style: italic;}
+.sol_5 p{    padding: 0 0 0 7px;
+    font-family: georgia;
+    font-style: italic;
+    font-size: 16px;
+    color: #ffffffdb;
+    line-height: 25px;}
 
 /* Who is it for */
 .wif{}
 .wif h2{}
 .wif > div{}
-.wif > .one > p{}
-.wif > .one > ul{display: grid;
+.wif > .one > p{    font-size: 16px;
+    color: #ffffffcc;
+    line-height: 24px;}
+.wif > .one > ul{display: grid;    margin-top: 34px;
     grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
     gap: 16px;}
 .wif > .one > ul li{     border: 1px solid #8c8c8c33;
@@ -540,12 +567,12 @@ max-height: 500px; /* large enough */
 .winf{    border: 1px solid #ff000033;
     background: #ffffff0a;
     border-radius: 25px;
-    margin-top: 25px;
+    margin-top: 7px;
     padding: 25px;
     display: grid;
     gap: 25px;}
 .winf > p{   color: #f6b623;font-size: 14px;}
-.winf h2{    font-weight: 100;
+.winf h2{      align-items: center;  font-weight: 100;
     display: flex;
     gap: 16px;}
 .winf h2 i{    color: #ff3d3d;
@@ -554,7 +581,7 @@ max-height: 500px; /* large enough */
     grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
     gap: 16px;}
 .winf ul li{      display: flex;
-    gap: 16px;
+    gap: 12px;
     align-items: center;
     font-size: 14px;
     opacity: 0.7;}
@@ -566,8 +593,10 @@ max-height: 500px; /* large enough */
 }
 
 .curriculum h2{}
-.curriculum > p{}
-.curriculum > ul{       padding: 0 0 0 30px; position: relative;  display: grid;
+.curriculum > p,.format section > p,.certificate > section > p,.feedbacks p{    font-size: 16px;
+    color: #ffffffcc;
+    line-height: 24px;}
+.curriculum > ul{  margin-top: 25px;     padding: 0 0 0 30px; position: relative;  display: grid;
     gap: 16px;}
 .curriculum > ul::before{
   content: "";
@@ -659,18 +688,23 @@ max-height: 500px; /* large enough */
 
 .format{}
 .format > h2{}
-.format > p{}
-.format > div{      margin-top: 16px;     border: 1px solid #8c8c8c33;
+.format section > p{}
+
+
+.format > div{display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+    gap: 16px;}
+.format > div > div{      border: 1px solid #8c8c8c33;
     background: #ffffff0a;
     border-radius: 25px;
     padding: 25px;
     position: relative;
     display: grid;
     gap: 20px;}
-.format > div > h6{    color: #f6b623;
+.format > div> div > h6{    color: #f6b623;
     font-size: 12px;
     font-weight: bold;}
-.format > div > p{      color: #f6b623;
+.format > div> div > p{      color: #f6b623;
     font-size: 12px;
     border-top: 1px solid #ffffff0a;
     padding-top: 16px;
@@ -679,7 +713,7 @@ max-height: 500px; /* large enough */
 .provides {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(232px, 1fr));
-  gap: 24px;
+  gap: 7px;
   justify-content: center;
   
 }
@@ -687,12 +721,11 @@ max-height: 500px; /* large enough */
   display: flex;
   gap: 12px;
 }
-.provides li i {
+.provides li i {    margin-top: 3px;
       color: #f6b623;
     font-size: 16px;
 }
-.provides li p {
-  font-weight: 600;    line-height: 20px;
+.provides li p { line-height: 20px;
 }
 .provides li p span {
  display: flex;
@@ -730,31 +763,30 @@ max-height: 500px; /* large enough */
 .instructor > div > div > ul > li i{    font-size: 25px;
     color: #f6b623;}
 
-.personal{    border-radius: 25px;
-    padding: 25px 0;
-    position: relative;
-    display: grid;
-    gap: 10px;
-    margin-top: 16px;}
-.personal > h2{    font-size: 16px;}
-.personal > p{    font-size: 13px;
+.tiles .personal{      padding: 16px 0;}
+.tiles .personal > h2{      align-items: center;
+    font-size: 18px;
+    gap: 7px;}
+.tiles .personal > h2 span{    color: #f6b623;}
+.tiles .personal > p{ 
     line-height: 21px;}
 
 /* Certificate */
 .certificate{}
-.certificate > h2{}
-.certificate > p{}
+.certificate > section > h2{}
+.certificate > section > h2 span{}
+.certificate > section > p{}
 .certificate > div{display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 16px;}
 .certificate > div img{    width: 53%;}
 .certificate > div > div{}
-.certificate > div > div > h6{    font-size: 27px;
+.certificate > div > div > h6{    font-size: 25px;
     font-weight: 100;}
 .certificate > div > div > span{    color: #f6b623;
     font-weight: bold;}
-.certificate > div > div > p{    padding: 16px 0;
+.certificate > div > div > p{      padding: 7px 0 16px 0;
     line-height: 20px;
     font-size: 12px;
     color: #ffffffb5;}
@@ -784,10 +816,10 @@ max-height: 500px; /* large enough */
     color: #ffffff7d;}
 
 
-.wim{    display: flex;
+.certificate > .wim{    display: flex;
     gap: 25px;
-    margin-top: 34px;}
-.wim > div{    flex: 1;
+    margin-top: 7px;}
+.certificate > .wim > div{    flex: 1;
     border: 1px solid #ff000033;
     background: #ffffff0a;
     border-radius: 25px;
@@ -795,7 +827,9 @@ max-height: 500px; /* large enough */
     display: grid;
     gap: 20px;
     border-top: 2px solid #ff000033;}
-.wim > div > p{}
+.wim > div > p{    display: flex;
+    gap: 11px;
+    align-items: center;}
 .wim > div > p i{color: #ff3d3d;}
 .wim > div > ul{    display: grid;
     gap: 12px;}
@@ -814,7 +848,7 @@ max-height: 500px; /* large enough */
 /* Outcomes  */
 .outcomes{}
 .outcomes > h2{}
-.outcomes > p{    margin-top: 15px;
+.outcomes > p{ 
     background: #ddc25b0a;
     border-radius: 11px;
     padding: 16px;
@@ -828,22 +862,26 @@ max-height: 500px; /* large enough */
 .outcomes > div > div{    border: 1px solid #8c8c8c33;
     background: #ffffff0a;
     border-radius: 25px;
-    padding: 25px;
+    padding: 34px 25px;
     position: relative;
     display: grid;
     gap: 20px;}
 
 .measurable{}
-.measurable h5,.real_one h5,.real_two h5{    font-size: 18px;
+.measurable h5,.real_one h5,.real_two h5{    font-size: 25px;
+    font-weight: normal;
+    line-height: 16px;display: flex;
+    gap: 16px;
 }
 .measurable h5 i,.real_one h5 i,.real_two h5 i{ font-weight: 100;   color: #f6b623;}
-.measurable > label{    color: #f6b623;}
+.measurable >div {display: grid}
+.measurable >div  label{    color: #f6b623;}
 .measurable > ul{    display: grid;
     gap: 12px;}
 .measurable > ul > li{}
 .measurable > ul li h6{    font-size: 14px;
     font-weight: 400;
-    display: flex;
+    display: flex;    align-items: center;
     gap: 12px;}
 .measurable > ul li h6 i{color: #f6b623;
     font-weight: 100;
@@ -857,7 +895,7 @@ max-height: 500px; /* large enough */
 .real > div{}
 
 .real_one{    display: grid;
-    gap: 10px;}
+    gap: 16px;}
 .real_one h5{}
 .real_one h5 i{}
 .real_one label{     font-size: 13px;      margin-top: 16px; color: #ffffff94;}
@@ -878,14 +916,14 @@ max-height: 500px; /* large enough */
     gap: 16px;
     font-size: 12px;
     border-top: 1px solid #ffffff0a;
-    padding-top: 20px;
+    padding-top: 27px;
     margin-top: 5px;}
 .real_two h5{}
 .real_two label{    font-size: 13px;
     color: #ffffff94;}
 .real_two ul{    display: grid;
     gap: 12px;}
-.real_two ul li{    font-size: 14px;
+.real_two ul li{      align-items: center;  font-size: 14px;
     font-weight: 400;
     display: flex;
     gap: 12px;}
@@ -912,7 +950,11 @@ max-height: 500px; /* large enough */
 
 .cost_one{    display: grid;
     gap: 16px;}
-.cost_one h5,.cost_two h5{font-size: 16px;}
+.cost_one h5,.cost_two h5,.conssesion > div > h5,.conssesion_two h5{    font-size: 22px;
+    font-weight: normal;
+    display: flex;
+    gap: 16px;
+    line-height: 25px;}
 .cost_one ul{    display: grid;
     gap: 10px;}
 .cost_one ul li{    display: flex;
@@ -926,12 +968,12 @@ max-height: 500px; /* large enough */
     font-style: italic;}
 
 .cost_two{border-top: 1px solid #ffffff0a;
-    padding-top: 20px;}
+    padding-top: 34px;}
 .cost_two h5{}
 .cost_two > label{    display: block;
     font-size: 24px;
     font-weight: bold;
-    margin-top: 16px;}
+    margin-top: 25px;}
 .cost_two > span{    font-size: 13px;
     color: #ffffff94;
     display: block;
@@ -953,9 +995,7 @@ max-height: 500px; /* large enough */
 .conssesion > div:last-child{    border: 1px solid #8c8c8c33;}
 
 .conssesion > div{    border: 1px solid #efb83145;}
-.conssesion > div > h5,.conssesion_two h5{    font-size: 16px;
-    display: flex;
-    gap: 13px;
+.conssesion > div > h5,.conssesion_two h5{  
 }
 .conssesion > div > h5 i{    color: #f6b623;
     font-weight: 100;}
@@ -986,33 +1026,39 @@ max-height: 500px; /* large enough */
     border-radius: 25px;
     padding: 25px;
     display: grid;
-    gap: 20px;
     flex: 1;}
-.getEnroll > div > div h5{    font-size: 16px;}
+.getEnroll > div > div h5{     font-size: 25px;
+    font-weight: normal;
+    line-height: 34px;}
 .getEnroll > div > div p{    font-size: 13px;
     color: #ffffff94;}
-.getEnroll > div > div > div{    display: grid;
-    gap: 16px;}
+.getEnroll > div > div > div{     margin-bottom: 16px;   }
 .getEnroll > div > div > div > span{color: #f6b623;
     font-size: 14px;
     font-weight: bold;}
-.getEnroll > div > div > div > label{    display: block;
+.getEnroll > div > div > div > label{ margin-top: 16px;   display: block;
     font-size: 13px;
     color: #ffffff94;}
-.getEnroll > div > div > div > ul{    display: grid;
-    gap: 7px;
+.getEnroll > div > div > div > ul{       display: grid;
+    gap: 16px;
     font-size: 13px;
-    color: #ffffff94;}
+    color: #ffffff94;
+    margin-top: 25px;}
 .getEnroll > div > div > div > ul li{display: flex;
     gap: 8px;}
 .getEnroll > div > div > div > ul li i{    color: #f6b623;}
-
+.getEnroll > div div.enroll2{}
+.getEnroll > div div.enroll2 div span{}
+.getEnroll > div div.enroll2 div ul{}
+.getEnroll div section{    margin-top: 25px;
+    display: grid;
+    gap: 7px;}
+    .getEnroll div section button{    height: 43px;}
 
 /* Refund */
 .getEnroll > div.refund{border: 1px solid #ff000033;
     background: #ffffff0a;
     border-radius: 25px;
-    margin-top: 25px;
     padding: 25px;
     display: grid;
     gap: 18px;}
@@ -1035,20 +1081,26 @@ max-height: 500px; /* large enough */
 .feedbacks p{}
 .feedbacks ul{    display: flex;
     gap: 16px;}
-.feedbacks ul li{    background: #fff;
+.feedbacks ul li{ color: #000;
+    border: 1px solid #222222;
+    background: #0000004f;
     border-radius: 25px;
-    color: #000;
-    padding: 20px;}
+    padding: 25px;
+    position: relative;
+    display: grid;
+    gap: 7px;}
 .feedbacks ul li > div{}
-.feedbacks ul li > div img{height: 45px;}
+.feedbacks ul li > div img{height: 45px;
+    border-radius: 50%;}
 .feedbacks ul li > div > div{    display: flex;
     gap: 11px;
     align-items: center;}
 .feedbacks ul li > div > div > div{}
-.feedbacks ul li > div > div span{    font-weight: bold;}
-.feedbacks ul li > div > div label{      font-size: 12px;
-    color: #666;
-    display: block;}
+.feedbacks ul li > div > div span{      color: #fff;}
+.feedbacks ul li > div > div label{        font-size: 12px;
+    color: #ffffff66;
+    display: block;
+    padding-top: 3px;}
 .feedbacks ul li > div > div:last-child{}
 .feedbacks ul li > div > div > div{}
 .feedbacks ul li > div > div > div i{ color: #ff6202;
@@ -1056,13 +1108,14 @@ max-height: 500px; /* large enough */
 .feedbacks ul li > div > div > p{    font-weight: bold;
     font-size: 13px;
     color: #ff6202;}
-.feedbacks ul li > i{   }
 .feedbacks ul li > section{}
-.feedbacks ul li > section h5{    font-size: 14px;}
-.feedbacks ul li > section p{    font-family: georgia;
+.feedbacks ul li > section h5{       font-size: 14px;
+    color: #fff;}
+.feedbacks ul li > section p{      font-family: georgia;
     font-style: italic;
-    line-height: 21px;
-    padding: 10px 0 0 0;}
+    line-height: 20px;
+    padding: 10px 0 0 0;
+    font-size: 14px;}
 
 .user-ratings{    margin: 10px 0;}
 .user-ratings > div{    display: flex;}
@@ -1105,7 +1158,7 @@ max-height: 500px; /* large enough */
     color: #ffffff94;}
 .contact > div > div > ul > li i{color: #f6b623;}
 
-.contact div.contact_disclaimer{    margin-top: 16px;
+.contact div.contact_disclaimer{ 
     background: #ddc25b0a;
     border-radius: 11px;
     padding: 16px;

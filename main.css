@@ -62,8 +62,9 @@ body {
     height: 100%;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
-    background: linear-gradient(135deg, #000000 0%, #1f0026 100%);
+    /* background: linear-gradient(135deg, #000000 0%, #1f0026 100%); */
     margin: 0;
+    background:#000;
     min-height: 200vh;
     background-attachment: fixed;
     background-size: cover;

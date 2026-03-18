@@ -137,3 +137,23 @@
 .i_download:before {
   content: "\e91d";
 }
+
+.i_decipline:before {
+  content: "\e91e";
+}
+
+.i_cash2:before {
+  content: "\e91f";
+}
+
+.i_chart2:before {
+  content: "\e920";
+}
+
+.i_target:before {
+  content: "\e921";
+}
+
+.i_quote:before {
+  content: "\e922";
+}
