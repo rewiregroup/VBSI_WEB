@@ -2,6 +2,17 @@
   margin-top: 77px;
 }
 
+.slide {
+    opacity: 0;
+    transform: translateY(60px);
+    transition: all 0.6s ease;
+}
+
+.slide.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
 .header_title{}
 .header_title h3{    padding: 0;
     color: #fff;}
@@ -368,42 +379,46 @@
 }
 .problem ul{  }
 .problem ul li{}
+.problem ul li > div >p{    font-size: 14px;
+    color: #ffffff91;
+    line-height: 23px;}
+.problem ul li h5 button div p{    font-size: 16px;
+    font-weight: bold;}
 
 
 .accord{display: grid;
     gap: 7px;}
-.accord li{border: 1px solid #8c8c8c33;transition: all 0.3s ease;
-    overflow: hidden;  background: #ffffff0a;
+.accord > li{border: 1px solid #8c8c8c33;transition: all 0.3s ease;  background: #ffffff0a;
     border-radius: 7px;}
-.accord li:hover{       border-color: #90701ea3;}
-.accord li > div{ max-height: 0;line-height: 18px;
+.accord > li:hover{       border-color: #90701ea3;}
+.accord > li > div{ max-height: 0;line-height: 18px;
     overflow: hidden;    color: #ffffff82;    font-size: 13px;
     transition: max-height 0.4s ease, padding 0.3s ease;
-    padding: 0 22px;}
-.accord li.active{    border-color: #90701ea3;}
-.accord li.active > div {    padding-bottom: 22px;
+    padding: 0 27px;}
+.accord > li.active{    border-color: #90701ea3;}
+.accord > li.active > div {    padding-bottom: 22px;
 
 max-height: 500px; /* large enough */
 }
-.accord li h5{}
-.accord li button{color: #fff;
+.accord >li h5{}
+.accord > li button{color: #fff;
     display: flex;
     justify-content: space-between;
     width: 100%;
-    align-items: center;    padding: 22px;}
-.accord li button div{    display: flex;
+    align-items: center;    padding:25px;}
+.accord > li button div{    display: flex;
     gap: 19px;    font-size: 16px;
     align-items: center;}
-.accord li button div i{color: #c9961e;
+.accord > li button div i{font-size: 19px;color: #c9961e;
     }
-.accord li button p{  }
-.accord li button > i{transition: transform 0.3s ease;}
-.accord li.active button i {
+.accord > li button p{  }
+.accord > li button > i{transition: transform 0.3s ease;}
+.accord > li.active button i.i_arrow {
     transform: rotate(180deg);
 }
 
 
-.core_issue{     padding: 22px 22px 0 0;}
+.core_issue{padding: 22px 22px 0 22px;}
 .core_issue > div{  }
 .core_issue  h3{     font-weight: normal;
     display: flex;
@@ -432,29 +447,39 @@ max-height: 500px; /* large enough */
     color: #ffffffcc;
     line-height: 24px;}
 
-.sol_2 {    margin: 25px 0;}
+
+.soln{    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+    gap: 7px;}
+.soln > div{    border: 1px solid #8c8c8c33;
+    background: #ffffff0a;
+    border-radius: 25px;
+    padding: 25px;
+    position: relative;
+    display: grid;
+    gap: 16px;}    
+.sol_2 {   }
+
 .sol_2 > h5{}
-.sol_2 > label{      color: #ffffffcc;  margin-top: 7px;
-    display: block;}
-.sol_2 >p{      margin-top: 11px;
+.sol_2 > label{      color: #ffffffcc;
+    display: block;
+    font-size: 14px;}
+.sol_2 >p,.sol_not > div{         display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+    gap: 16px;}
+.sol_2 >p > span,.sol_not > div > span{     font-size: 13px;
     display: flex;
-       gap: 16px;}
-.sol_2 >p > span,.sol_not > div > span{  font-size: 14px;
-    display: flex;
-    gap: 5px;
-    align-items: center;
-    color: #fff;}
+    gap: 7px;
+    color: #ffffff91;
+    align-items: center;}
 .sol_2 >p > span > i{color: #15996f;
     font-size: 16px;}
 
-.sol_not{    margin-top: 30px;
-    display: grid;
-    gap: 7px;}
+.sol_not{  }
 .sol_not > h5{color: #cf2424;
     font-weight: bold;
     font-size: 16px;}
-.sol_not > div{    display: flex;
-    gap: 16px;}
+.sol_not > div{  }
 .sol_not > div > span{}
 .sol_not > div > span i{color: #cf2424;
     font-size: 16px;}
@@ -462,7 +487,7 @@ max-height: 500px; /* large enough */
 .sol_3{
     display: grid;
     gap: 16px;}
-.sol_3 > div{ }
+.sol_3 > div{     margin-top: 27px;}
 .sol_3 > div >  h5{    font-size: 16px;font-weight: normal;}
 .sol_3 > div > p{      font-size: 25px; }
 .sol_3 ul{      display: grid;
@@ -499,7 +524,9 @@ max-height: 500px; /* large enough */
 .sol_4 > div{    padding: 10px 0;
     display: flex;
     gap: 25px;}
-.sol_4 > div span{}
+.sol_4 > div span{    display: flex;
+    gap: 10px;
+    align-items: center;}
 .sol_4 > div span i{color: #f6b623;}
 .sol_4 > p {font-size: 14px;
     color: #ffffff82;}
@@ -616,7 +643,7 @@ max-height: 500px; /* large enough */
 .curriculum > ul > li{ border: 1px solid #8c8c8c33;
     background: #ffffff0a;
     border-radius: 25px;
-    padding: 25px;position: relative}
+    position: relative}
 .curriculum > ul > li.active{    border: 1px solid #efb83145;}
 .curriculum > ul > li > button {    display: flex;
     justify-content: space-between;
@@ -651,6 +678,7 @@ max-height: 500px; /* large enough */
     align-items: center;
     justify-content: center;
     color: #ffffffad;}
+    .curriculum > ul > li> div{padding: 0 30px 0 30px;}
 .curriculum > ul > li.active > button  > div > span{    background: #f6b623;
     color: #000000e3;}
 .curriculum > ul > li > button  > div > div{    display: grid;
@@ -658,9 +686,8 @@ max-height: 500px; /* large enough */
 .curriculum > ul > li > button  > div > div > h6{    font-size: 17px;}
 .curriculum > ul > li > button  > div > div > p{    color: #f6b623;}
 
-.curriculum > ul > li > div{    border-top: 1px solid #ffffff0a;
-    margin-top: 25px;
-    padding-top: 15px;}
+.curriculum > ul > li.active > div{      border-top: 1px solid #ffffff0a;
+    padding: 20px 30px 30px 30px;}
 .curriculum > ul > li > div > p{    font-size: 13px;
     line-height: 20px;
     padding: 10px 0;}
@@ -1202,7 +1229,7 @@ max-height: 500px; /* large enough */
 aside {
        position: sticky;
     top: 20px;
-    padding-top: 64px;
+    padding-top: 109px;
     height: fit-content;
     display: grid;
     gap: 16px;
@@ -1247,3 +1274,33 @@ aside.fixed {padding-top: 97px;}
     border: none;
     font-size: 16px;
     cursor: pointer;} 
+
+
+.cta{border: 1px solid #6c6c6c33;
+    background: #222222cf;
+    z-index: 2;
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    max-width: 1130px;
+    margin: 0 auto;
+    border-radius: 10px;
+    position: fixed;
+    bottom: -90px;
+    right: 0;    transition: all 0.3s ease;
+    left: 0;    display: flex;
+    justify-content: space-between;
+    gap: 16px;    padding: 12px;}
+
+.cta.active{bottom: 7px;}
+
+.cta > div{    display: flex;
+    gap: 16px;
+    align-items: center;}
+.cta > div img{    height: 45px;
+    width: 45px;
+    border-radius: 7px;}
+.cta > div h6{    font-weight: normal;
+    font-size: 25px;}
+.cta > button{max-width: 261px;}
+.cta > button span{}
+.cta > button i{}

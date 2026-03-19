@@ -9,7 +9,10 @@ PI = window.PI || {
 PI.Utils = {
     init: function () {
         PI.Utils.stickyNavigation();
-         PI.Utils.accordion();
+        PI.Utils.accordion();
+        PI.Utils.slideAnimation();
+        PI.Utils.activeNavOnScroll();
+        PI.Utils.smoothScrollNav();
         // alert('hello');
     },
     // main user menu
@@ -37,6 +40,7 @@ PI.Utils = {
         const nav = PI.D.querySelector('.navigation');
         const content = PI.D.querySelector('.content');
         const aside = PI.D.querySelector('.rightPanel');
+        const cta = PI.D.querySelector('.cta');
 
     if (!header || !nav) return;
 
@@ -55,9 +59,11 @@ PI.Utils = {
 
         if (PI.W.scrollY + header.offsetHeight >= navOffsetTop + 70) {
             content.classList.add('fixed');
+            cta.classList.add('active');
             
         } else {
             content.classList.remove('fixed');
+            cta.classList.remove('active');
         }
 
     }
@@ -94,9 +100,88 @@ PI.Utils = {
             }
         });
     });
-},
+    },
+    // Slide up
+    slideAnimation: function () {
+    const elements = PI.D.querySelectorAll('.slide');
+    if (!elements.length) return;
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('show');
+                observer.unobserve(entry.target); // animate only once
+            }
+        });
+    }, {
+        threshold: 0.15 // trigger when 15% visible
+    });
+    elements.forEach(el => observer.observe(el));
+    },
 
+    // Active navigation on scroll
+    activeNavOnScroll: function () {
 
+        const sections = PI.D.querySelectorAll('.tiles > div');
+        const navItems = PI.D.querySelectorAll('#nav-menu li');
+
+        if (!sections.length || !navItems.length) return;
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    const currentClass = entry.target.classList[0]; 
+                    // e.g. "instructor", "solution", etc.
+
+                    // remove active from all
+                    navItems.forEach(li => li.classList.remove('act'));
+
+                    // find matching nav item
+                    const activeItem = PI.D.querySelector(`#nav-menu li[data-class="${currentClass}"]`);
+
+                    if (activeItem) {
+                        activeItem.classList.add('act');
+                    }
+                }
+
+            });
+        }, {
+            threshold: 0.5 // trigger when section is 50% visible
+        });
+
+        sections.forEach(section => observer.observe(section));
+    },
+
+    // Smooth scroll for navigation
+    smoothScrollNav: function () {
+        const links = PI.D.querySelectorAll('#nav-menu a');
+        if (!links.length) return;
+
+        const header = PI.D.querySelector('.header');
+        const nav = PI.D.querySelector('.navigation');
+
+        const offset = (header?.offsetHeight || 0) + (nav?.offsetHeight || 0);
+
+        links.forEach(link => {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                const targetId = this.getAttribute('href');
+                const targetEl = PI.D.querySelector(targetId);
+
+                if (!targetEl) return;
+
+                const elementPosition = targetEl.getBoundingClientRect().top + PI.W.scrollY;
+                const offsetPosition = elementPosition - offset + 10; // small spacing
+
+                PI.W.scrollTo({
+                    top: offsetPosition - 75,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    },
 };
 
 /*
