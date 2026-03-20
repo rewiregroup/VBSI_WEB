@@ -405,7 +405,7 @@ max-height: 500px; /* large enough */
     display: flex;
     justify-content: space-between;
     width: 100%;
-    align-items: center;    padding:25px;}
+    align-items: center;    padding:18px;}
 .accord > li button div{    display: flex;
     gap: 19px;    font-size: 16px;
     align-items: center;}
@@ -624,7 +624,7 @@ max-height: 500px; /* large enough */
     color: #ffffffcc;
     line-height: 24px;}
 .curriculum > ul{  margin-top: 25px;     padding: 0 0 0 30px; position: relative;  display: grid;
-    gap: 16px;}
+    gap: 13px;}
 .curriculum > ul::before{
   content: "";
    left: 0;
@@ -642,7 +642,7 @@ max-height: 500px; /* large enough */
 }
 .curriculum > ul > li{ border: 1px solid #8c8c8c33;
     background: #ffffff0a;
-    border-radius: 25px;
+    border-radius:16px;
     position: relative}
 .curriculum > ul > li.active{    border: 1px solid #efb83145;}
 .curriculum > ul > li > button {    display: flex;
@@ -651,15 +651,16 @@ max-height: 500px; /* large enough */
     align-items: center;
     color: #fff;
     text-align: left;}
-.curriculum > ul > li:before{    content: '';
+.curriculum > ul > li:before{       content: '';
     display: block;
-    height: 15px;
-    width: 15px;
+    height: 13px;
+    width: 13px;
     background: #120b12;
     border-radius: 50%;
     border: 2px solid #ffffff42;
     position: absolute;
-    left: -40px;}
+    left: -39px;
+    top: 8px;}
 .curriculum > ul > li.active:before{border-color: #f6b623;
     background: #f6b623;
     box-shadow: 0 0 17px #f6b62391;}
@@ -684,7 +685,7 @@ max-height: 500px; /* large enough */
 .curriculum > ul > li > button  > div > div{    display: grid;
     gap: 5px;}
 .curriculum > ul > li > button  > div > div > h6{    font-size: 17px;}
-.curriculum > ul > li > button  > div > div > p{    color: #f6b623;}
+.curriculum > ul > li > button  > div > div > p{    color: #f6b623;font-size: 13px;}
 
 .curriculum > ul > li.active > div{      border-top: 1px solid #ffffff0a;
     padding: 20px 30px 30px 30px;}
@@ -699,7 +700,8 @@ max-height: 500px; /* large enough */
 .curriculum > ul > li > div > div > ul{    display: grid;
     grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
     gap: 12px;}
-.curriculum > ul > li > div > div > ul li{font-size: 13px;}
+.curriculum > ul > li > div > div > ul li{    display: flex;
+    gap: 8px;}
 .curriculum > ul > li > div > div > ul li i{color: #f6b623;}
 .curriculum > ul > li > div > div > ul li span{}
 .curriculum > ul > li > div > div > div{    margin-top: 25px;
@@ -770,9 +772,9 @@ max-height: 500px; /* large enough */
     border-radius: 25px;
     border: 1px solid #ffffff24;}
 .instructor > div > div{}
-.instructor > div > div > div{    font-size: 16px;
-    line-height: 21px;
-    font-family: georgia;}
+.instructor > div > div > div{       font-size: 15px;
+    line-height: 23px;
+    opacity: 0.7;}
 .instructor > div > div > div > p{}
 .instructor > div > div > div > p:last-child{    font-style: italic;}
 .instructor > div > div > ul{    display: flex;
@@ -790,13 +792,16 @@ max-height: 500px; /* large enough */
 .instructor > div > div > ul > li i{    font-size: 25px;
     color: #f6b623;}
 
-.tiles .personal{      padding: 16px 0;}
+.tiles .personal{ padding: 7px 0;}
 .tiles .personal > h2{      align-items: center;
     font-size: 18px;
     gap: 7px;}
 .tiles .personal > h2 span{    color: #f6b623;}
 .tiles .personal > p{ 
-    line-height: 21px;}
+    line-height: 21px;
+    font-style: italic;
+    font-family: georgia;
+    opacity: 0.7;}
 
 /* Certificate */
 .certificate{}
@@ -811,11 +816,10 @@ max-height: 500px; /* large enough */
 .certificate > div > div{}
 .certificate > div > div > h6{    font-size: 25px;
     font-weight: 100;}
-.certificate > div > div > span{    color: #f6b623;
-    font-weight: bold;}
-.certificate > div > div > p{      padding: 7px 0 16px 0;
-    line-height: 20px;
-    font-size: 12px;
+.certificate > div > div > span{    color: #f6b623;}
+.certificate > div > div > p{      padding: 7px 0 17px 0;
+    line-height: 23px;
+    font-size: 14px;
     color: #ffffffb5;}
 .certificate > div > div > ul{    display: grid;
     gap: 5px;}
@@ -875,7 +879,7 @@ max-height: 500px; /* large enough */
 /* Outcomes  */
 .outcomes{}
 .outcomes > h2{}
-.outcomes > p{ 
+.outcomes > p{     color: #ffffffb5;
     background: #ddc25b0a;
     border-radius: 11px;
     padding: 16px;
@@ -913,9 +917,9 @@ max-height: 500px; /* large enough */
 .measurable > ul li h6 i{color: #f6b623;
     font-weight: 100;
     font-size: 15px;}
-.measurable > ul li p{font-size: 12px;
+/* .measurable > ul li p{font-size: 12px;
     color: #ffffff85;
-    padding: 4px 0 0 27px;}
+    padding: 4px 0 0 27px;} */
 .measurable > p{font-size: 12px;}
 
 .real{}
@@ -1009,7 +1013,7 @@ max-height: 500px; /* large enough */
     margin-top: 16px;
     color: #ffffff94;
     display: grid;
-    gap: 10px;}
+    gap: 17px;}
 .cost_two > div > p{}
 .cost_two > div ul{    display: grid;
     gap: 7px;}
@@ -1054,6 +1058,10 @@ max-height: 500px; /* large enough */
     padding: 25px;
     display: grid;
     flex: 1;}
+.getEnroll .enroll1{       align-self: flex-start;}
+.getEnroll .enroll2 > div > div{    margin-top: 17px;
+    display: grid;
+    gap: 16px;}
 .getEnroll > div > div h5{     font-size: 25px;
     font-weight: normal;
     line-height: 34px;}
@@ -1063,20 +1071,19 @@ max-height: 500px; /* large enough */
 .getEnroll > div > div > div > span{color: #f6b623;
     font-size: 14px;
     font-weight: bold;}
-.getEnroll > div > div > div > label{ margin-top: 16px;   display: block;
+.getEnroll > div > div > div > label{ margin-top: 5px;   display: block;
     font-size: 13px;
     color: #ffffff94;}
-.getEnroll > div > div > div > ul{       display: grid;
-    gap: 16px;
+.getEnroll > div > div > div > div >  ul{   display: grid;
+    gap: 11px;
     font-size: 13px;
-    color: #ffffff94;
-    margin-top: 25px;}
-.getEnroll > div > div > div > ul li{display: flex;
+    color: #ffffff94;}
+.getEnroll > div > div > div > div > ul li{display: flex;
     gap: 8px;}
-.getEnroll > div > div > div > ul li i{    color: #f6b623;}
+.getEnroll > div > div > div > div > ul li i{    color: #f6b623;}
 .getEnroll > div div.enroll2{}
-.getEnroll > div div.enroll2 div span{}
-.getEnroll > div div.enroll2 div ul{}
+.getEnroll div > div section span{font-size: 13px;}
+.getEnroll > div div.enroll2 div div > ul{}
 .getEnroll div section{    margin-top: 25px;
     display: grid;
     gap: 7px;}
