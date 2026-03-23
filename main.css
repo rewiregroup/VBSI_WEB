@@ -62,14 +62,13 @@ body {
     height: 100%;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
-    /* background: linear-gradient(135deg, #000000 0%, #1f0026 100%); */
     margin: 0;
-    background:#000;
     min-height: 200vh;
     background-attachment: fixed;
     background-size: cover;
     font-family: Arial, sans-serif;
-    
+    background-color: #0d0010;
+    background-image: radial-gradient(ellipse at 30% 20%, #130418 0%, transparent 55%), radial-gradient(ellipse at 70% 80%, #03081c 0%, transparent 50%), radial-gradient(ellipse at 60% 30%, #000000 0%, transparent 60%);
 }
 /* body::before{    content: '';
     background-image: url(pattern.png);
@@ -231,16 +230,13 @@ h4 {
 }
 
 .logo span{color: #fff;font-size: 14px;}
-
-
 /* Footer */
-
-/* Footer */
-.footer{      border-top: 1px solid #6c6c6c33;
+.footer{     border-top: 1px solid #6c6c6c33;
     background: #222222cf;
     margin-top: 60px;
-    padding: 16px 0;
+    padding: 16px 0 90px;
     text-align: center;}
-.footer > div{color: #ffffff69;}
+.footer > div{    color: #ffffffa1;
+    font-size: 13px;}
 .footer div p{}
 .footer div span{    font-size: 12px;}

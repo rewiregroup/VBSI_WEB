@@ -1227,7 +1227,7 @@ max-height: 500px; /* large enough */
 .disclaimer > div > P:last-child{}
 
 .terms{}
-.terms > div > div p{}
+.terms > div > div p{    padding-top: 7px;}
 .terms > div > div  span{}
 .terms > div > div h6{font-size: 14px;
     color: #fff;}
@@ -1256,8 +1256,8 @@ aside.fixed {padding-top: 97px;}
 .download > div button span{}
 
 
-.enquiry,.download{    width: 280px;
-    border: 1px solid #8c8c8c33;
+.enquiry,.download{  width: 280px;
+    border: 1px solid #8c8c8c1f;
     border-radius: 15px;
     padding: 25px;
     display: grid;
@@ -1268,10 +1268,10 @@ aside.fixed {padding-top: 97px;}
     flex-direction: column;
     gap: 12px;}
 .enquiry form input:focus,.enquiry form textarea:focus{ border-color: #90701ea3;}
-.enquiry form input,.enquiry form textarea{     padding: 10px;
+.enquiry form input,.enquiry form textarea{  padding: 10px;
     border-radius: 7px;
     border: 1px solid #ffffff33;
-    background: #0000004a;
+    background: #ffffff00;
     font-size: 14px;
     color: #fff;
   }
