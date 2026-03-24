@@ -35,7 +35,11 @@ PI.Utils = {
 
      // sticky navigation
     stickyNavigation: function () {
-
+        // Check if screen width is less than 1120px then return
+        if (PI.W.innerWidth < 1120) {
+            return;
+        }
+    
         const header = PI.D.querySelector('.header');
         const nav = PI.D.querySelector('.navigation');
         const content = PI.D.querySelector('.content');

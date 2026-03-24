@@ -157,3 +157,15 @@
 .i_quote:before {
   content: "\e922";
 }
+
+.i_lens:before {
+  content: "\e923";
+}
+
+.i_file:before {
+  content: "\e925";
+}
+
+.i_menu:before {
+  content: "\e926";
+}
