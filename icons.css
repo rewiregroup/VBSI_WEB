@@ -169,3 +169,7 @@
 .i_menu:before {
   content: "\e926";
 }
+
+.i_close1:before {
+  content: "\e928";
+}

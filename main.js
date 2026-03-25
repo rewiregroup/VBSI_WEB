@@ -13,33 +13,12 @@ PI.Utils = {
         PI.Utils.slideAnimation();
         PI.Utils.activeNavOnScroll();
         PI.Utils.smoothScrollNav();
+        PI.Utils.mobileMenu();
         // alert('hello');
-    },
-    // main user menu
-    ctxMenu: function () {
-        let e = $('._menu ');
-        if (e.length) {
-            e.on('click', function () {
-                e.toggleClass('act');
-            });
-        }
-
-        // stop event propogation
-        PI.Utils.stopPropogation(e.find('ul'));
-        // Click outside
-        PI.Utils.clickOutside(e, function () {
-            $('._menu ').removeClass('act');
-        });
-
     },
 
      // sticky navigation
     stickyNavigation: function () {
-        // Check if screen width is less than 1120px then return
-        if (PI.W.innerWidth < 1120) {
-            return;
-        }
-    
         const header = PI.D.querySelector('.header');
         const nav = PI.D.querySelector('.navigation');
         const content = PI.D.querySelector('.content');
@@ -62,11 +41,15 @@ PI.Utils = {
         
 
         if (PI.W.scrollY + header.offsetHeight >= navOffsetTop + 70) {
-            content.classList.add('fixed');
+            // Check if screen width is less than 1120px then return
+            if (PI.W.innerWidth > 1120) {
+                content.classList.add('fixed');
+            }
             cta.classList.add('active');
-            
         } else {
-            content.classList.remove('fixed');
+            if (PI.W.innerWidth > 1120) {
+                content.classList.remove('fixed');
+            }
             cta.classList.remove('active');
         }
 
@@ -160,6 +143,7 @@ PI.Utils = {
     // Smooth scroll for navigation
     smoothScrollNav: function () {
         const links = PI.D.querySelectorAll('#nav-menu a');
+        const navMenu = PI.D.querySelector('.course-nav');
         if (!links.length) return;
 
         const header = PI.D.querySelector('.header');
@@ -170,6 +154,7 @@ PI.Utils = {
         links.forEach(link => {
             link.addEventListener('click', function (e) {
                 e.preventDefault();
+                navMenu.classList.remove('active');
 
                 const targetId = this.getAttribute('href');
                 const targetEl = PI.D.querySelector(targetId);
@@ -183,7 +168,25 @@ PI.Utils = {
                     top: offsetPosition - 75,
                     behavior: 'smooth'
                 });
+
             });
+        });
+    },
+
+    // Mobile menu toggle
+    mobileMenu: function () {
+        const navMenu = PI.D.querySelector('.course-nav');
+        const openBtn = PI.D.querySelector('.mob_menu.open');
+        const closeBtn = PI.D.querySelector('.mob_menu.close');
+
+        if (!navMenu || !openBtn || !closeBtn) return;
+
+        openBtn.addEventListener('click', function () {
+            navMenu.classList.add('active');
+        });
+
+        closeBtn.addEventListener('click', function () {
+            navMenu.classList.remove('active');
         });
     },
 };

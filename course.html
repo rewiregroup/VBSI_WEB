@@ -63,7 +63,6 @@
             
             <div class="get-listed">
                 <a href="/auth/login" class="btn outline">Join <span>as Instructor</span></a>
-                <button class="mob_menu"><i class="i_menu"></i></button>
             </div>
         </div>
         <!-- <span class="shine-line"></span> -->
@@ -75,10 +74,6 @@
         
                 <div class="info">
                     <div class="provider">
-                        <a class="author trunc" href="/">
-                            <img src="author.jpg" alt="kalki-logo">
-                            <span>Kalki Corporation</span>
-                        </a>
                         <a class="category trunc" href="#">Investing</a>
                     </div>
                     
@@ -124,10 +119,17 @@
                                     </div>
                                 </li>
                             </ul>
-                            <button class="btn enrollButton">
+                            <div>
+                                <button class="btn outline2">
+                                    <i class="i_download"></i>
+                                    <span>Download brochure</span>
+                                </button>
+                                <button class="btn enrollButton">
                                 <span>Book consultation call @ ₹499</span>
                                 <i class="i_arrow-right"></i>
                             </button>
+                            </div>
+                            
                         </div>
                     </div>
                 </div>
@@ -136,6 +138,7 @@
             <div class="navigation">
                 <span class="shine-line"></span>
                 <nav class="course-nav">
+                    <button class="mob_menu close"><i class="i_close1"></i></button>
                     <ul id="nav-menu">
                         <li class="act" data-class="problem"><a href="#problem">Problem</a></li>
                         <li data-class="solution"><a href="#solution">Solution</a></li>
@@ -150,6 +153,7 @@
                         <li data-class="faq"><a href="#faq">FAQ's</a></li>
                         <li data-class="contact"><a href="#contact">Contact</a></li>
                     </ul>
+                    <button class="mob_menu open"><i class="i_menu"></i></button>
                 </nav>
                 <span class="shine-line" style="top: 51px;"></span>
             </div>
@@ -860,7 +864,8 @@
                         <h2>🥋 Meet Your Sensei</h2>
                     </section>
                     <div>
-                        <img src="./instructor.jpeg" alt="Nirmal Singh">
+                        <!-- <img src="./instructor.jpeg" alt="Nirmal Singh"> -->
+                        <span style="background-image: url('./instructor.jpeg');"></span>
                         <div>
                             <div>
                                 <p>
@@ -881,11 +886,12 @@
                                 </p>
                                 <p>— Nirmal Singh</p>
                             </div>
-                            <ul>
-                                <li><a><i class="i_linkedin"></i></a></li>
-                                <li><a><i class="i_instagram"></i></a></li>
-                            </ul>
+                            
                         </div>
+                        <ul>
+                            <li><a><i class="i_linkedin"></i></a></li>
+                            <li><a><i class="i_instagram"></i></a></li>
+                        </ul>
                     </div>
                     <section class="personal">
                         <h2><span>✦</span> A Personal Note</h2>
