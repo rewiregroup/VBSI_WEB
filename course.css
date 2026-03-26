@@ -23,10 +23,14 @@
     padding: 34px 0;color: #fff;
 }
 
-.cover > img {
-       width: 400px;
+.cover > span {
+          width: 400px;
     height: 400px;
     border-radius: 16px;
+    display: block;
+    flex: none;
+    background-position: center;
+    background-size: cover;
 }
 
 .navigation {    padding: 7px 0;
@@ -328,7 +332,7 @@
 .problem ul li > div >p{    font-size: 14px;
     color: #ffffff91;
     line-height: 23px;}
-.problem ul li h5 button div p{    font-size: 16px;
+.problem ul li h5 button div p{      text-align: left;  font-size: 16px;
     font-weight: bold;}
 
 
@@ -340,11 +344,11 @@
 .accord > li > div{ max-height: 0;line-height: 18px;
     overflow: hidden;    color: #ffffff82;    font-size: 13px;
     transition: max-height 0.4s ease, padding 0.3s ease;
-    padding: 0 27px;}
+    padding: 0 22px 0 56px}
 .accord > li.active{    border-color: #90701ea3;}
-.accord > li.active > div {    padding-bottom: 22px;
+.accord > li.active > div {       padding: 0 22px 22px 56px;
 
-max-height: 500px; /* large enough */
+max-height: 900px; /* large enough */
 }
 .accord >li h5{}
 .accord > li button{color: #fff;
@@ -951,8 +955,9 @@ max-height: 500px; /* large enough */
     display: flex;
     gap: 16px;
     line-height: 25px;}
-.cost_one ul{    display: grid;
-    gap: 10px;}
+.cost_one ul{     display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));}
 .cost_one ul li{    display: flex;
     gap: 12px;
     font-size: 13px;
@@ -1246,14 +1251,14 @@ aside.fixed {padding-top: 97px;}
 .enquiry form button{    padding: 10px;   border-radius: 7px;
     background: #1d39f2;
     color: #fff;
-    border: none;
+    border: none;height: 45px;
     font-size: 16px;
     cursor: pointer;} 
 
 
 .cta{border: 1px solid #6c6c6c33;
     background: #222222cf;
-    z-index: 2;
+    z-index: 2004;
     -webkit-backdrop-filter: saturate(180%) blur(20px);
     backdrop-filter: saturate(180%) blur(20px);
     max-width: 1130px;
@@ -1285,21 +1290,25 @@ aside.fixed {padding-top: 97px;}
 .cover {
     padding: 0;}
 
-.cover > img {
+.cover > span {
        width: 300px;
     height: 300px;
     border-radius: 16px;
 }
 .enroll .btn.outline2{display: flex;}
+.enroll > div {
+    flex: 1;
+}
+
 .info > div:last-child{
-    margin: 66px 0 0 -335px;    justify-content: center;
+    margin: 66px 0 0 -335px;
     display: grid;
 }
 .cta{    margin: 0 20px;}
 
 .mob_menu{display: flex;}
 
-.shine-line{display: none;}
+.shine-line,.download{display: none;}
 
 .course-nav > ul{  position: fixed;
         top: 7px;
@@ -1323,13 +1332,38 @@ aside.fixed {padding-top: 97px;}
 .page {display: grid;    margin-top: 35px;
     }
 
+.enquiry {
+    width: 100%;}
+aside.fixed {
+    padding-top: 0;
+}
+
 }
 
 
 @media (max-width: 950px) {
+    .info h1 {
+    font-size: 35px;
+}
+.hero {
+    margin-top: 14px;
+}
+   
+    .cover > span {
+        width: 225px;
+        height: 225px;
+    }
+.hero div > span {
+    font-size: 20px;
+}
+.hero div > p {
+    line-height: 25px;
+    font-size: 15px;
+}
 .instructor > div > span {
     position: absolute;
-    left: -35px;        background-position: -98px 0;
+    /* left: -35px;         */
+    background-position: -98px 0;
 }
 .instructor > div > div {
    -webkit-backdrop-filter: saturate(180%) blur(20px);
@@ -1338,7 +1372,7 @@ aside.fixed {padding-top: 97px;}
         border-radius: 0 25px 25px 0;
         position: absolute;
         left: 143px;
-        right: -35px;
+        /* right: -35px; */
         border: 1px solid #ffffff1f;
         top: 0px;
         bottom: 11px;
@@ -1357,23 +1391,53 @@ aside.fixed {padding-top: 97px;}
 .enroll,.meta,.enroll > div {
     display: grid;        gap: 5px;
 }
-    .info > div:last-child {        margin: 30px 0 0 -335px;
+    .info > div:last-child {     margin: 72px 0 0 -259px;
         justify-content: left;    display: block;}
 
 .enrollButton {
     padding: 16px;
 }
+.tiles {
+    gap: 47px;
+}
+.page {
+        margin-top: 0;
+    }
 
+}
+
+@media (max-width: 865px) {
+.info > div:last-child {margin: 30px 0 0 -259px;}
+.cta > div h6 {font-size: 14px;    max-width: 200px;}
+.cta > div img {height: 35px;width: 35px;border-radius: 7px;}
+.cta > div {    gap: 10px;}
 }
 
 @media (max-width: 700px) {
 
-.page { padding: 0 20px }
-.instructor > div > div {right: -30px;}
-.instructor > div > span {left:-30px}
+/* .page { padding: 0 20px } */
+/* .instructor > div > div {right: -30px;} */
+/* .instructor > div > span {left:-30px} */
+.cover > span {width: 100%;}
+.cover { display: grid;        gap: 20px;}
+.info > div:last-child {margin: 19px 0 0 0;}
 
 
+.tiles > div > section > h2,.tiles .solution > section > h2{        line-height: 45px;font-size: 32px;}
+.problem ul li h5 button div p,.instructor > div > div > div > p,.accord > li button p {font-weight: 100;        font-size: 14px;}
+.problem ul li > div >p,.winf > p {font-size: 12px;line-height: 19px;}
 
+.core_issue p,.sol_1 > p,.sol_5 p, .wif > .one > p,.curriculum > p, .format section > p, .certificate > section > p, 
+.feedbacks p,.tiles .personal > p,.certificate > div > div > p{font-size: 14px;line-height: 22px}
+
+.sol_3 ul li h6 {font-size: 22px;}
+
+.tiles > div {gap: 7px;}
+.wif > .one > ul {margin-top: 20px;}
+
+.curriculum > ul > li > button > div > div > h6 {font-size: 16px;font-weight: 100;}
+.certificate > div > div > h6 {font-size: 21px;margin-top: 8px;}
+.measurable >div label {display: block;margin-top: 25px;}
 }
 
 @media (max-width: 650px) {
@@ -1398,4 +1462,15 @@ aside.fixed {padding-top: 97px;}
         bottom: -18px;
         right: 25px;
     }
+}
+
+@media (max-width:600px) {
+    .cta > div img,.cta > button span > label  {display: none;}
+
+}
+
+@media (max-width: 480px) {
+    .cta > div img,.cta > div {display: none;}
+    .cta > button {max-width: 100%;}
+    .cta > button span > label{display: inline-block;}
 }
