@@ -246,9 +246,10 @@
 }
 
 .enrollButton {
-    flex: 1;  border-radius: 7px;
+ border-radius: 7px;
   padding:16px;
 }
+.enrollButton label{cursor: pointer;}
 .enrollButton span {
   font-size: 15px;
 }
@@ -1465,12 +1466,12 @@ aside.fixed {
 }
 
 @media (max-width:600px) {
-    .cta > div img,.cta > button span > label  {display: none;}
-
+    .cta > div img,.cta > button span > label,.cta > div  {display: none;}
+.enrollButton {flex: 1;}
 }
 
 @media (max-width: 480px) {
-    .cta > div img,.cta > div {display: none;}
+    .cta > div img {display: none;}
     .cta > button {max-width: 100%;}
     .cta > button span > label{display: inline-block;}
 }
