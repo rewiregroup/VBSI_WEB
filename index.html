@@ -1,159 +1,1012 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kalki Corporation</title>
-  <link href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/x-icon" href="favicon.png">
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    <meta charset="UTF-8">
 
-    body {
-      font-family: 'Carlito', Calibri, sans-serif;
-      background: #0a0a0f;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      position: relative;
-    }
+    <meta name="robots" content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
 
-    /* Ambient glow orbs */
-    .orb { position: absolute; border-radius: 50%; pointer-events: none; }
-    .orb-1 { width: 600px; height: 600px; top: 50%; left: 50%; transform: translate(-50%, -50%); background: hsl(270 60% 52% / 0.12); filter: blur(120px); }
-    .orb-2 { width: 300px; height: 300px; top: 33%; left: 33%; background: hsl(42 92% 45% / 0.08); filter: blur(100px); }
-    .orb-3 { width: 250px; height: 250px; bottom: 33%; right: 33%; background: hsl(270 60% 52% / 0.06); filter: blur(80px); }
-
-    /* Grid pattern */
-    .grid-pattern {
-      position: absolute; inset: 0; pointer-events: none; opacity: 0.04;
-      background-image: linear-gradient(rgba(255,255,255,0.15) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(255,255,255,0.15) 1px, transparent 1px);
-      background-size: 80px 80px;
-    }
-
-    /* Main content */
-    .content {
-      position: relative; z-index: 10;
-      display: flex; flex-direction: column; align-items: center; gap: 2rem;
-      opacity: 0; animation: fadeIn 1.2s ease-out forwards;
-    }
-
-    /* Logo */
-    .logo-wrap {
-      position: relative; cursor: pointer;
-      opacity: 0; transform: scale(0.8);
-      animation: scaleIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
-    }
-    .logo-glow {
-      position: absolute; inset: 0; border-radius: 50%;
-      background: hsl(270 60% 52% / 0.15);
-      filter: blur(40px); transform: scale(1.5);
-      animation: pulse 2s ease-in-out infinite;
-    }
-    .logo-ring {
-      position: absolute; inset: -4px; border-radius: 50%;
-      background: linear-gradient(135deg, hsl(270 60% 52% / 0.25), transparent, hsl(42 92% 45% / 0.2));
-      filter: blur(12px);
-    }
-    .logo-circle {
-      position: relative; width: 144px; height: 144px; border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.1);
-      background: rgba(255,255,255,0.05);
-      backdrop-filter: blur(8px);
-      box-shadow: 0 0 40px -10px hsl(270 60% 52% / 0.25);
-      display: flex; align-items: center; justify-content: center;
-    }
-    .logo-circle img { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; }
-
-    /* Company name */
-    .company-name {
-      text-align: center;
-      opacity: 0; transform: translateY(16px);
-      animation: slideUp 0.7s ease-out 0.6s forwards;
-    }
-    .company-name h1 {
-      font-size: 1.875rem; font-weight: 700;
-      letter-spacing: 0.3em; text-transform: uppercase;
-      color: rgba(255,255,255,0.92);
-    }
-    .divider {
-      margin: 4px auto 0; height: 1px; width: 96px;
-      background: linear-gradient(90deg, transparent, hsl(270 60% 52% / 0.5), transparent);
-    }
-
-    /* Tags */
-    .tags {
-      display: flex; align-items: center; gap: 1rem;
-      opacity: 0; transform: translateY(12px);
-      animation: slideUp 0.7s ease-out 0.9s forwards;
-    }
-    .tag-dot { width: 4px; height: 4px; border-radius: 50%; background: hsl(270 60% 52% / 0.5); }
-    .tag {
-      font-size: 0.9rem; letter-spacing: 0.2em;
-      text-transform: uppercase; font-weight: 500;
-      color: rgba(255,255,255,0.45);
-    }
-
-    /* Enter button */
-    .enter-btn {
-      margin-top: 2rem; padding: 10px 24px;
-      font-size: 0.75rem; letter-spacing: 0.15em;
-      text-transform: uppercase; font-family: inherit;
-      color: rgba(255,255,255,0.35);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 9999px; background: transparent;
-      cursor: pointer; transition: all 0.5s;
-      opacity: 0; animation: fadeIn 0.7s ease-out 1.3s forwards;
-    }
-    .enter-btn:hover {
-      border-color: hsl(270 60% 52% / 0.4);
-      color: rgba(255,255,255,0.8);
-      box-shadow: 0 0 20px -5px hsl(270 60% 52% / 0.2);
-    }
-
-    /* Animations */
-    @keyframes fadeIn { to { opacity: 1; } }
-    @keyframes scaleIn { to { opacity: 1; transform: scale(1); } }
-    @keyframes slideUp { to { opacity: 1; transform: translateY(0); } }
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
-
-    @media (max-width: 640px) {
-      .logo-circle { width: 112px; height: 112px; }
-      .logo-circle img { width: 80px; height: 80px; }
-      .company-name h1 { font-size: 1.5rem; }
-    }
-  </style>
+    <title>VBSI - Value Based Swing Investing</title>
+    <meta content="initial-scale=1.0" name="viewport">
+    <meta name="description" content='VBSI - Value Based Swing Investing - Kalki'>
+    <link rel="icon" type="image/x-icon" href="./assets/favicon.png">
+    <link href="main.css?v=1.0" rel="stylesheet">
+    <link href="icons.css?v=1.0" rel="stylesheet">
+    
+    
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-25M11BG28Z"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-25M11BG28Z');
+    </script>
+    <script type="text/javascript">
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "wezdlojds7");
+    </script>
 </head>
+
 <body>
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="orb orb-3"></div>
-  <div class="grid-pattern"></div>
+    <header class="header">
+        <div class="box">
+            <div>
+                <a class="logo" href="index.html">
+                    <img alt="Kalki logo" src="./assets/nirmal-logo.png">
+                </a>
+            </div>  
+            <div class="get-listed">
+                <a  href="teach.html" class="btn outline">Join <span>as Instructor</span></a>
+            </div>
+        </div>
+        <!-- <span class="shine-line"></span> -->
+    </header>
+    <main class="content box">
+        <section class="hero">
+            <div class="headline animate-hidden">
+                <h1></label>Simplify Investing with the<br><span>VBSI Framework</span></h1>
+                <p>Analyze Stocks Like a Professional & become an independent Investor</p>
+            </div>
+            <div class="book animate-hidden delay-1">
+                <a href="https://rzp.io/rzp/92AkydAf"><i class="i_appointment"></i> Book consultation @ ₹99</a>
+                <label>I will understand your <strong>challenges & goals.</strong></label>
+            </div>
+            <div class="intro ">
+                <div class="animate-hidden delay-2">
+                    <h4>Instructor Introduction & Journey</h4>
+                    <div class="instructor">
+                         <div>
+                            <img src="./assets/badge.png" alt="badge neer"/>
+                            <button class="play-btn" data-url="5i4kXr1rIoE"><i class="i_play"></i></button>
+                            <div>
+                                <p>Nirmal Singh <a href="https://www.linkedin.com/in/neer-ananda/"><i class="i_linkedin"></i></a></p>
+                                <span>Founder, RA & Educator</span>
+                            </div>
+                         </div>
+                    </div>
+                </div>
+                <div class="animate-hidden delay-2s">
+                    <h4>Testimonials</h4>
+                    <ul class="testimonials">
+                        <li>
+                             <div style="background-image: url('./assets/rishi.jpg');">
+                                <button class="play-btn" data-url="25maAA6Zl9g"><i class="i_play"></i></button>
+                                <div>
+                                    <h5>Rishi Singh</h5>
+                                    <p>Software Engineer</p>
+                                    <div class="ratings">
+                                        <div>
+                                            <i class="i_star-filled"></i>
+                                            <i class="i_star-filled"></i>
+                                            <i class="i_star-filled"></i>
+                                            <i class="i_star-filled"></i>
+                                            <i class="i_star"></i>
+                                        </div>
+                                        <p>4.0</p>
+                                    </div>
+                                </div>
+                             </div>
+                        </li>
+                        <li>
+                             <div style="background-image: url('./assets/vivek.jpg');">
+                                <button class="play-btn" data-url="TKmbVO2gYdM"><i class="i_play"></i></button>
+                                <div>
+                                    <h5>Vivek Bihania</h5>
+                                    <p>Medical Practitioner</p>
+                                    <div class="ratings">
+                                        <div>
+                                            <i class="i_star-filled"></i>
+                                            <i class="i_star-filled"></i>
+                                            <i class="i_star-filled"></i>
+                                            <i class="i_star-filled"></i>
+                                            <i class="i_star-half"></i>
+                                        </div>
+                                        <p>4.5</p>
+                                    </div>
+                                </div>
+                             </div>
+                        </li>
+                        <li>
+                             <div style="background-image: url('./assets/divyanshi.jpg');">
+                                <button class="play-btn" data-url="pNY0oFYvcVc"><i class="i_play"></i></button>
+                                <div>
+                                    <h5>Divyanshi Sharma</h5>
+                                    <p>Communication Coach</p>
+                                    <div class="ratings">
+                                        <div>
+                                            <i class="i_star-filled"></i>
+                                            <i class="i_star-filled"></i>
+                                            <i class="i_star-filled"></i>
+                                            <i class="i_star-filled"></i>
+                                            <i class="i_star-filled"></i>
+                                        </div>
+                                        <p>5.0</p>
+                                    </div>
+                                </div>
+                             </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+        </section>
 
-  <div class="content">
-    <div class="logo-wrap">
-      <div class="logo-glow"></div>
-      <div class="logo-ring"></div>
-      <div class="logo-circle">
-        <img src="kalki_logo.jpg" alt="Kalki Corporation" />
-      </div>
-    </div>
+        <section class="about">
+            <h4 class="animate-hidden">WHAT IS VBSI?</h4>
+            <div class="about_title animate-hidden">
+                <h2>The Best of Both Worlds</h2>
+                <h3><span>Long-Term</span> Wealth Creation + <span>Short-Term</span> Opportunities</h3>
+                <p>VBSI combines the strength of Value Investing with the timing advantages of Swing Trading.</p>
+            </div>
+            <div class="meaning">
+                <div class="meaning-c value-investing animate-hidden delay-2">
+                    <div>
+                        <span><span><i class="i_bank"></i></span></span>
+                    </div>
+                    <div>
+                        <h4>VALUE INVESTING</h4>
+                        <p>Focus on quality businesses and long term growth</p>
+                        <ul>
+                            <li><span><i class="i_check"></i></span>Find fundamentally strong businesses</li>
+                            <li><span><i class="i_check"></i></span>Understand intrinsic value</li>
+                            <li><span><i class="i_check"></i></span>Build long-term conviction</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="add_on animate-hidden delay-2s">
+                    <span><span><span><i class="i_plus"></i></span></span></span>
+                </div>
+                <div class="meaning-c swing-trading animate-hidden delay-2ss">
+                    <div>
+                        <span><span><i class="i_chart"></i></span></span>
+                    </div>
+                    <div>
+                        <h4>SWING TRADING</h4>
+                        <p>Capture short to medium term market opportunities</p>
+                        <ul>
+                            <li><span><i class="i_check"></i></span>Identify market momentum</li>
+                            <li><span><i class="i_check"></i></span>Improve entry timing</li>
+                            <li><span><i class="i_check"></i></span>Manage risk effectively</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="outcomes animate-hidden delay-2">
+                <div>
+                    <h3>THE VBSI FRAMEWORK HELPS YOU</h3>
+                    <ul>
+                        <li>
+                            <span><i class="i_diamond"></i></span>
+                            <p>Find quality businesses</p>
+                        </li>
+                        <li>
+                            <span><i class="i_target"></i></span>
+                            <p>Enter at favorable prices</p>
+                        </li>
+                        <li>
+                            <span><i class="i_shield"></i></span>
+                            <p>Reduce emotional decisions</p>
+                        </li>
+                        <li>
+                            <span><i class="i_trader"></i></span>
+                            <p>Create a repeatable investing process</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
 
-    <div class="company-name">
-      <h1>Kalki Corporation</h1>
-      <div class="divider"></div>
-    </div>
+        <section class="modules">
+            <div class="modules-title">
+                <h2 class="animate-hidden">Learn the Complete VBSI Framework in <span>11 Days</span></h2>
+                <p class="animate-hidden">Master the art of finding fundamentally strong businesses and 
+                    combining them with high-probability market timing opportunities.</p>
+                <ul class="animate-hidden delay-1">
+                    <li><i class="i_live"></i>Live Training</li>
+                    <li><i class="i_surf"></i>Real Examples</li>
+                    <li><i class="i_book"></i>Assignments</li>
+                </ul>
+            </div>
+            <div class="curriculum">
+                <ul>
+                    <li class="module1 animate-hidden">
+                        <div>
+                            <div>
+                                <span>
+                                    <span><i class="i_calendar"></i> Day 1 - Day 2</span>
+                                    <i class="i_arrow"></i>
+                                    <label>Module 1</label>
+                                </span>
+                                <h2>Business Analysis</h2>
+                                <p>Think like a business owner, not a stock buyer</p>
+                                <ul>
+                                    <li>
+                                        <span><i class="i_check"></i></span>
+                                        <p>Break down any business using a simple 5-question framework</p>
+                                    </li>
+                                    <li>
+                                        <span><i class="i_check"></i></span>
+                                        <p>Understand how different business types actually make money</p>
+                                    </li>
+                                    <li>
+                                        <span><i class="i_check"></i></span>
+                                        <p>Identify strong value propositions and pricing power</p>
+                                    </li>
+                                    <li>
+                                        <span><i class="i_check"></i></span>
+                                        <p>Judge management quality beyond surface-level narratives</p>
+                                    </li>
+                                    <li>
+                                        <span><i class="i_check"></i></span>
+                                        <p>Spot scalable businesses vs temporary growth stories</p>
+                                    </li>
+                                    <li>
+                                        <span><i class="i_check"></i></span>
+                                        <p>Filter out weak businesses before touching numbers</p>
+                                    </li>
+                                </ul>
+                                <img src="./assets/modules/module1.png" alt="VBSI Module 1" class="animate-hidden delay-1"/>
+                                <em>You stop chasing stocks because they're moving. You start choosing businesses because they deserve your capital.</em>
+                            </div>
+                            </div>
+                    </li>
 
-    <div class="tags">
-      <span class="tag">Education</span>
-      <span class="tag-dot"></span>
-      <span class="tag">Incubation</span>
-    </div>
+                    <li class="module4 animate-hidden">
+                        <div>
+                            <div>
+                                <span>
+                                    <span><i class="i_calendar"></i> Day 7 - Day 8</span>
+                                    <i class="i_arrow"></i>
+                                    <label>Module 4</label>
+                                </span>
+                                <h2>Technical Analysis: NCL Framework</h2>
+                                <p>Charts don't predict. They help you enter with peace of mind.</p>
+                                <ul>
+                                    <li>
+                                        <span><i class="i_check"></i></span>
+                                        <p>Become pro with understanding charts with NCL framework</p>
+                                    </li>
+                                    <li>
+                                        <span><i class="i_check"></i></span>
+                                        <p>Understand trend, swing, and noise</p>
+                                    </li>
+                                    <li>
+                                        <span><i class="i_check"></i></span>
+                                        <p>Identify swing reversals</p>
+                                    </li>
+                                    <li>
+                                        <span><i class="i_check"></i></span>
+                                        <p>Understand imbalances and use them to identify next probable moves</p>
+                                    </li>
+                                    <li>
+                                        <span><i class="i_check"></i></span>
+                                        <p>Define perfect entry and exits and optimize your returns</p>
+                                    </li>
+                                    <li>
+                                        <span><i class="i_check"></i></span>
+                                        <p>Become a professional Swing trader</p>
+                                    </li>
+                                </ul>
+                                <img src="./assets/modules/module4.png" alt="VBSI Module 1" class="animate-hidden delay-1"/>
+                                <em>You stop chasing rising prices. You start entering when fear creates opportunity.</em>
+                            </div>
+                            </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
 
-    <button class="enter-btn" onclick="window.location.href='course.html'">VBSI →</button>
-  </div>
+        <section class="chapters">
+            <h4 class="animate-hidden">Curriculum</h4>
+            <div class="animate-hidden">
+                <h2>Simple, Structured & Practical Learning</h2>
+                <p>Learn from the basics with a structured, step-by-step approach. No prior experience required.</p>
+            </div>
+
+            <div class="chl">
+                <div class="animate-hidden">
+                    <h3>Business Analysis</h3>
+                    <p>6 Chapters · 17 Lectures</p>
+                </div>
+                <ul class="accordion-list animate-hidden">
+                    <li>
+                        <div>
+                            <span>01</span>
+                            <div>
+                                <label>CHAPTER 1</label>
+                                <p>Foundations of Business Analysis</p>
+                            </div>
+                            <div>
+                                <strong>2 Lectures</strong>
+                                <i class="i_arrow_down"></i>
+                            </div>
+                        </div>
+                        <ul>
+                            <li>
+                                <i class="i_play"></i>
+                                <span>Lecture 1</span>
+                                <p>Investor Mindset</p>
+                            </li>
+                            <li>
+                                <i class="i_play"></i>
+                                <span>Lecture 2</span>
+                                <p>Type of Businesses</p>
+                            </li>
+                        </ul>
+                    </li>
+        
+                    <li>
+                        <div>
+                            <span>02</span>
+                            <div>
+                                <label>CHAPTER 2</label>
+                                <p>Business Model & Value Creation</p>
+                            </div>
+                            <div>
+                                <strong>2 Lectures</strong>
+                                <i class="i_arrow_down"></i>
+                            </div>
+                        </div>
+                        <ul>
+                            <li>
+                                <i class="i_play"></i>
+                                <span>Lecture 1</span>
+                                <p>Business Model Analysis</p>
+                            </li>
+                            <li>
+                                <i class="i_play"></i>
+                                <span>Lecture 2</span>
+                                <p>Value Proposition Analysis</p>
+                            </li>
+            
+                        </ul>
+                    </li>
+
+                    <li>
+                        <div>
+                            <span>03</span>
+                            <div>
+                                <label>CHAPTER 3</label>
+                                <p>Management Quality & Governance</p>
+                            </div>
+                            <div>
+                                <strong>4 Lectures</strong>
+                                <i class="i_arrow_down"></i>
+                            </div>
+                        </div>
+                        <ul>
+                            <li>
+                                <i class="i_play"></i>
+                                <span>Lecture 1</span>
+                                <p>Founders Anatomy</p>
+                            </li>
+                            <li>
+                                <i class="i_play"></i>
+                                <span>Lecture 2</span>
+                                <p>Capital Allocation & Management Efficiency</p>
+                            </li>
+                            <li>
+                                <i class="i_play"></i>
+                                <span>Lecture 3</span>
+                                <p>Promoter Behaviour & Management Credibility</p>
+                            </li>
+                            <li>
+                                <i class="i_play"></i>
+                                <span>Lecture 4</span>
+                                <p>Management Integrity & Corporate Governance</p>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li>
+                        <div>
+                            <span>04</span>
+                            <div>
+                                <label>CHAPTER 4</label>
+                                <p>Sales, Marketing & Distribution</p>
+                            </div>
+                            <div>
+                                <strong>3 Lectures</strong>
+                                <i class="i_arrow_down"></i>
+                            </div>
+                        </div>
+                        <ul>
+                            <li>
+                                <i class="i_play"></i>
+                                <span>Lecture 1</span>
+                                <p>Sales Strategy & Revenue Generation</p>
+                            </li>
+                            <li>
+                                <i class="i_play"></i>
+                                <span>Lecture 2</span>
+                                <p>Marketing Strategy & Brand Building</p>
+                            </li>
+                            <li>
+                                <i class="i_play"></i>
+                                <span>Lecture 3</span>
+                                <p>Distribution Strategy & Market Reach</p>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li>
+                        <div>
+                            <span>05</span>
+                            <div>
+                                <label>CHAPTER 1</label>
+                                <p>Operations & Cost Structure</p>
+                            </div>
+                            <div>
+                                <strong>3 Lectures</strong>
+                                <i class="i_arrow_down"></i>
+                            </div>
+                        </div>
+                        <ul>
+                            <li>
+                                <i class="i_play"></i>
+                                <span>Lecture 1</span>
+                                <p>Operations & Cost Economics</p>
+                            </li>
+                            <li>
+                                <i class="i_play"></i>
+                                <span>Lecture 2</span>
+                                <p>Operating Leverage & Downside Risk</p>
+                            </li>
+                            <li>
+                                <i class="i_play"></i>
+                                <span>Lecture 3</span>
+                                <p>Working Capital, Pricing Power & Cost Advantage</p>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li>
+                        <div>
+                            <span>06</span>
+                            <div>
+                                <label>CHAPTER 6</label>
+                                <p>Scalability & Business Longevity</p>
+                            </div>
+                            <div>
+                                <strong>3 Lectures</strong>
+                                <i class="i_arrow_down"></i>
+                            </div>
+                        </div>
+                        <ul>
+                            <li>
+                                <i class="i_play"></i>
+                                <span>Lecture 1</span>
+                                <p>Market Opportunity & Growth Potential</p>
+                            </li>
+                            <li>
+                                <i class="i_play"></i>
+                                <span>Lecture 2</span>
+                                <p>Scalability & Quality of Growth</p>
+                            </li>
+                            <li>
+                                <i class="i_play"></i>
+                                <span>Lecture 3</span>
+                                <p>Competitive Advantage, Reinvestment & Longevity</p>
+                            </li>
+                        </ul>
+                    </li>
+
+                </ul>
+            </div>
+          
+
+            <div class="chl chart">
+                <div class="animate-hidden">
+                    <h3>Chart Analysis</h3>
+                    <p>5 Chapters · 17 Lectures</p>
+                </div>
+                <ul class="accordion-list animate-hidden">
+                    <li>
+                        <div>
+                            <span>01</span>
+                            <div>
+                                <label>CHAPTER 1</label>
+                                <p>Waves & Their Behaviour</p>
+                            </div>
+                            <div>
+                                <strong>4 Lectures</strong>
+                                <i class="i_arrow_down"></i>
+                            </div>
+                        </div>
+                        <ul>
+                            <li>
+                                <i class="i_play"></i>
+                                <span>Lecture 1</span>
+                                <p>Waves & Phases</p>
+                            </li>
+                            <li>
+                                <i class="i_play"></i>
+                                <span>Lecture 2</span>
+                                <p>Candle anatomy & Resolution</p>
+                            </li>
+                            <li>
+                                <i class="i_play"></i>
+                                <span>Lecture 3</span>
+                                <p>Wave Dynamics</p>
+                            </li>
+                            <li>
+                                <i class="i_play"></i>
+                                <span>Lecture 4</span>
+                                <p>Wave cycles & Forces</p>
+                            </li>
+                        </ul>
+                    </li>
+        
+                    <li>
+                        <div>
+                            <span>02</span>
+                            <div>
+                                <label>CHAPTER 2</label>
+                                <p>Structures & Anatomy</p>
+                            </div>
+                            <div>
+                                <strong>4 Lectures</strong>
+                                <i class="i_arrow_down"></i>
+                            </div>
+                        </div>
+                        <ul>
+                            <li>
+                                <i class="i_play"></i>
+                                <span>Lecture 1</span>
+                                <p>Wave Interactions & Structure Formation</p>
+                            </li>
+                            <li>
+                                <i class="i_play"></i>
+                                <span>Lecture 2</span>
+                                <p>Nodes & Types</p>
+                            </li>
+                            <li>
+                                <i class="i_play"></i>
+                                <span>Lecture 3</span>
+                                <p>Structure Anatomy</p>
+                            </li>
+                            <li>
+                                <i class="i_play"></i>
+                                <span>Lecture 4</span>
+                                <p>Measurements - Breakouts & Angles</p>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li>
+                        <div>
+                            <span>03</span>
+                            <div>
+                                <label>CHAPTER 3</label>
+                                <p>Direction Analysis</p>
+                            </div>
+                            <div>
+                                <strong>4 Lectures</strong>
+                                <i class="i_arrow_down"></i>
+                            </div>
+                        </div>
+                        <ul>
+                            <li>
+                                <i class="i_play"></i>
+                                <span>Lecture 1</span>
+                                <p>Direction Bias</p>
+                            </li>
+                            <li>
+                                <i class="i_play"></i>
+                                <span>Lecture 2</span>
+                                <p>Multi Timeframe Analysis</p>
+                            </li>
+                            <li>
+                                <i class="i_play"></i>
+                                <span>Lecture 3</span>
+                                <p>Directional Strength</p>
+                            </li>
+                            <li>
+                                <i class="i_play"></i>
+                                <span>Lecture 4</span>
+                                <p>Direction Confirmation & Invalidation</p>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li>
+                        <div>
+                            <span>04</span>
+                            <div>
+                                <label>CHAPTER 4</label>
+                                <p>Trade & Management</p>
+                            </div>
+                            <div>
+                                <strong>3 Lectures</strong>
+                                <i class="i_arrow_down"></i>
+                            </div>
+                        </div>
+                        <ul>
+                            <li>
+                                <i class="i_play"></i>
+                                <span>Lecture 1</span>
+                                <p>Hypothesis Validation & Invalidation</p>
+                            </li>
+                            <li>
+                                <i class="i_play"></i>
+                                <span>Lecture 2</span>
+                                <p>Entry & Exit Conditions</p>
+                            </li>
+                            <li>
+                                <i class="i_play"></i>
+                                <span>Lecture 3</span>
+                                <p>Trade Management</p>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li>
+                        <div>
+                            <span>05</span>
+                            <div>
+                                <label>CHAPTER 5</label>
+                                <p>Risk Management</p>
+                            </div>
+                            <div>
+                                <strong>3 Lectures</strong>
+                                <i class="i_arrow_down"></i>
+                            </div>
+                        </div>
+                        <ul>
+                            <li>
+                                <i class="i_play"></i>
+                                <span>Lecture 1</span>
+                                <p>System Creation</p>
+                            </li>
+                            <li>
+                                <i class="i_play"></i>
+                                <span>Lecture 2</span>
+                                <p>System Rules</p>
+                            </li>
+                            <li>
+                                <i class="i_play"></i>
+                                <span>Lecture 3</span>
+                                <p>System Execution</p>
+                            </li>
+                        </ul>
+                    </li>
+
+
+                </ul>
+            </div>
+
+        </section>
+
+        <section class="admission">
+            <div class="admission_hero animate-hidden">
+                <h3>HOW TO ENROLL</h3>
+                <h5>Your Journey with VBSI in 3 Simple Steps</h5>
+                <p>A clear process designed to ensure VBSI is the right fit for your goals.</p>
+            </div>
+            <ul class="steps">
+                <li class="step1 animate-hidden delay-2">
+                    <span>01</span>
+                    <div>
+                        <div>
+                            <span></span>
+                        </div>
+                        <div>
+                            <h5>Book Consultation @ ₹99</h5>
+                            <p>We understand you, your challenges and your investing goals.</p>
+                            <ul>
+                                <li>
+                                    <span><i class="i_check"></i></span>
+                                    We listen to your problems & challenges
+                                </li>
+                                <li>
+                                    <span><i class="i_check"></i></span>
+                                    Recognize your financial & investment goals
+                                </li>
+                                <li>
+                                    <span><i class="i_check"></i></span>
+                                    Introduce VBSI as a framework
+                                </li>
+                                <li>
+                                    <span><i class="i_check"></i></span>
+                                    Explain the core strategy & complete stock selection process
+                                </li>
+                                <li>
+                                    <span><i class="i_check"></i></span>
+                                    Answer all your questions
+                                </li>
+                                <li>
+                                    <span><i class="i_check"></i></span>
+                                    Discuss fees and program details
+                                </li>
+                            </ul>
+                            <div>
+                                <span><i class="i_clock"></i></span>
+                                <div>
+                                    <strong>20 - 30 Minutes</strong>
+                                    <span>One-on-One Session</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="step2 animate-hidden delay-2s">
+                    <span>02</span>
+                    <div>
+                        <div>
+                            <span></span>
+                        </div>
+                        <div>
+                            <h5>Join Live 11-Day Training</h5>
+                            <p>Learn the complete VBSI framework through live interactive sessions.</p>
+                            <ul>
+                                <li>
+                                    <span><i class="i_check"></i></span>
+                                    11-day structured training program
+                                </li>
+                                <li>
+                                    <span><i class="i_check"></i></span>
+                                    Live sessions once in 2 days
+                                </li>
+                                <li>
+                                    <span><i class="i_check"></i></span>
+                                    Session length: 1.5 - 2 hours
+                                </li>
+                                <li>
+                                    <span><i class="i_check"></i></span>
+                                    <div>
+                                        <label>Batch options:</label>
+                                        <div>
+                                            <span><i class="i_sun"></i> Morning</span>
+                                            <span><i class="i_moon"></i> Evening</span>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <span><i class="i_check"></i></span>
+                                    Practical examples from real markets
+                                </li>
+                                <li>
+                                    <span><i class="i_check"></i></span>
+                                    Assignments, worksheets & implementation
+                                </li>
+                            </ul>
+                            <div>
+                                <span><i class="i_cal2"></i></span>
+                                <div>
+                                    <strong>11 Days | Live & Interactive</strong>
+                                    <span>1.5 - 2 Hours per Session</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="step3 animate-hidden delay-2ss">
+                    <span>03</span>
+                    <div>
+                        <div>
+                            <span></span>
+                        </div>
+                        <div>
+                            <h5>Lifetime Community Access</h5>
+                            <p>Learning continues even after the training is complete.</p>
+                            <ul>
+                                <li>
+                                    <span><i class="i_check"></i></span>
+                                    Access to private investor community
+                                </li>
+                                <li>
+                                    <span><i class="i_check"></i></span>
+                                    Regular updates & market insights
+                                </li>
+                                <li>
+                                    <span><i class="i_check"></i></span>
+                                    Educational content & deep dives
+                                </li>
+                                <li>
+                                    <span><i class="i_check"></i></span>
+                                    Discussions with fellow VBSI students
+                                </li>
+                                <li>
+                                    <span><i class="i_check"></i></span>
+                                    Framework updates & new learnings
+                                </li>
+                                <li>
+                                    <span><i class="i_check"></i></span>
+                                    Continuous support & collaboration
+                                </li>
+                            </ul>
+                            <div>
+                                <span><i class="i_infinity"></i></span>
+                                <div>
+                                    <strong>Ongoing Access</strong>
+                                    <span>Lifetime Learning Community</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+            
+            <div class="admission_note animate-hidden delay-3">
+                <span></span>
+                <p>By the end of this journey, you'll have a complete framework to <strong>analyze businesses, 
+                    value companies, identify opportunities</strong> and make <strong>confident investment decisions.</strong></p>
+            </div>
+        </section>
+
+        <section class="faq animate-hidden">
+            <div>
+                <h3>FAQ's</h3>
+                <h5>Got Questions?</h5>
+            </div>
+            <ul class="faq-list animate-hidden delay-2">
+                <li>
+                    <h5>
+                        <button>
+                            <div>
+                                <i class="i_faq"></i>
+                                <p>How is VBSI different from other stock market courses?</p>
+                            </div>
+                            <i class="i_arrow_down"></i>
+                        </button>
+                    </h5>
+                    <div class="faq-content">
+                        <p>Most courses teach either "pure fundamental analysis" (which keeps you stuck in long-term holdings) or 
+                            "pure technical analysis" (which feels like gambling). VBSI is different, it combines the safety of 
+                            business analysis with the timing advantage of the NCL framework, 
+                            so you know exactly when to enter and exit.</p>
+                    </div>
+                </li>
+                <li>
+                    <h5>
+                        <button>
+                            <div>
+                                <i class="i_faq"></i>
+                                <p>Do I need a huge capital to start implementing VBSI?</p>
+                            </div>
+                            <i class="i_arrow_down"></i>
+                        </button>
+                    </h5>
+                    <div class="faq-content">
+                        <p>Not at all. The VBSI framework focuses on the process of decision-making, not the size of your portfolio. 
+                            Learning this framework with a smaller capital is actually the best way to master your psychology 
+                            and risk management before scaling up.</p>
+                    </div>
+                </li>
+                <li>
+                    <h5>
+                        <button>
+                            <div>
+                                <i class="i_faq"></i>
+                                <p>Will I be able to do trading after this VBSI course?</p>
+                            </div>
+                            <i class="i_arrow_down"></i>
+                        </button>
+                    </h5>
+                    <div class="faq-content">
+                        <p>While we approach intraday trading as a speculative activity, the NCL framework is specifically designed to identify high-probability entry and exit points. 
+                            It is highly effective across various timeframes and is particularly well-suited for professional Swing trading.</p>
+                    </div>
+                </li>
+                <li>
+                    <h5>
+                        <button>
+                            <div>
+                                <i class="i_faq"></i>
+                                <p>Is this course for beginners or experienced investors?</p>
+                            </div>
+                            <i class="i_arrow_down"></i>
+                        </button>
+                    </h5>
+                    <div class="faq-content">
+                        <p>VBSI is designed to bridge the gap for everyone. Whether you are a complete beginner who wants to start the right way, or an experienced investor tired of relying on "tips" and 
+                            looking to build a logical, repeatable system, this framework will help you think like a business owner.</p>
+                    </div>
+                </li>
+                <li>
+                    <h5>
+                        <button>
+                            <div>
+                                <i class="i_faq"></i>
+                                <p>Will I get recordings if I miss a live session?</p>
+                            </div>
+                            <i class="i_arrow_down"></i>
+                        </button>
+                    </h5>
+                    <div class="faq-content">
+                        <p>Yes! While we highly recommend attending live to interact and get your doubts cleared in real-time, 
+                            all session recordings will be available to you so you can revisit the concepts whenever you need a refresher.</p>
+                    </div>
+                </li>
+                <li>
+                    <h5>
+                        <button>
+                            <div>
+                                <i class="i_faq"></i>
+                                <p>What kind of support do I get after the 11-day training?</p>
+                            </div>
+                            <i class="i_arrow_down"></i>
+                        </button>
+                    </h5>
+                    <div class="faq-content">
+                        <p>Your learning continues long after the 11 days. You get lifetime access to our private investor community, 
+                            where you can discuss market insights, get updates on the framework, 
+                            and stay connected with fellow students and mentors.</p>
+                    </div>
+                </li>
+                <li>
+                    <h5>
+                        <button>
+                            <div>
+                                <i class="i_faq"></i>
+                                <p>What is your refund policy?</p>
+                            </div>
+                            <i class="i_arrow_down"></i>
+                        </button>
+                    </h5>
+                    <div class="faq-content">
+                        <p>We currently do not offer a fee refund policy. Our fees are kept accessible to ensure quality, and our live sessions require significant effort from instructors to ensure every student understands the concepts deeply. 
+                            We are committed to delivering value that far exceeds the program cost.</p>
+                    </div>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+     <section class="cta">
+        <div class="cta_info">
+            <i class="i_appointment"></i>
+            <div>
+                <h6>Not Sure If VBSI Is Right For You?</h6>
+                <p>Book a 1-on-1 consultation call with our experts and get clarity before you enroll.</p>
+            </div>
+        </div>
+        <div class="cta_action">
+            <a href="https://rzp.io/rzp/92AkydAf">
+                <span>Book consultation @ ₹99</label></span>
+                <i class="i_arrow-right"></i>
+            </a>
+            <label><i class="i_thunder"></i>Limited Availability: 12 Seats Left</label>
+        </div>
+    </section>
+
+    <footer class="footer animate-hidden">
+       <div class="kalki_corp">
+            <a class="logo" href="index.html">
+                <img alt="Kalki logo" src="./assets/logo-base.png">
+            </a>
+            <p><strong>Kalki Corporation Pvt. Ltd.</strong> is an education company and does not provide stock tips,
+                calls, or signals.</p>
+       </div>
+       <ul class="footer_links">
+            <li>
+                <a>Privacy policy</a>
+            </li>
+            <li>
+                <a>Terms & Conditions</a>
+            </li>
+            <li>
+                <a>Contact us</a>
+            </li>
+       </ul>
+       <div class="social">
+            <label>© 2027 Kalki Corporation</label>
+            <ul>
+                <li><a href="https://www.facebook.com/marketswithnirmal/"><i class="i_facebook"></i></a></li>
+                <li><a href="https://www.youtube.com/@marketswithnirmal"><i class="i_youtube"></i></a></li>
+                <li><a href="https://www.instagram.com/marketswithnirmal/"><i class="i_instagram"></i></a></li>
+                <li><a href="https://www.linkedin.com/company/markets-with-nirmal/"><i class="i_linkedin"></i></a></li>
+            </ul>
+       </div>
+    </footer>
+    <script defer src="./scripts/main.js"></script> 
 </body>
 </html>
